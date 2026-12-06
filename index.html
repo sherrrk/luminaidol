@@ -1,0 +1,2581 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>LUMINA — Eclipse Stage</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Gowun+Dodum&family=Space+Grotesk:wght@400;700&family=Noto+Sans+KR:wght@300;400;600;800&display=swap');
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            color: #173759;
+            background: white;
+            font: 300 15px 'Noto Sans KR', sans-serif;
+            padding-bottom: 100px
+        }
+
+        button,
+        a {
+            font: inherit;
+            cursor: pointer
+        }
+
+        button {
+            color: inherit
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: #fffffff5;
+            border-bottom: 1px solid #0084e9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px max(4vw, 16px);
+            gap: 12px
+        }
+
+        .logo {
+            font: 700 28px 'Space Grotesk', sans-serif;
+            color: #0084e9;
+            letter-spacing: -2px
+        }
+
+        nav {
+            display: flex;
+            gap: 8px
+        }
+
+        nav button,
+        .filter button {
+            border: 1px solid #0084e9;
+            background: white;
+            border-radius: 30px;
+            padding: 8px 16px
+        }
+
+        nav button.active,
+        .filter button.active {
+            background: #0084e9;
+            color: white
+        }
+
+        main {
+            max-width: 1200px;
+            margin: auto;
+            padding: 24px
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #0084e9;
+            border-radius: 24px;
+            background: linear-gradient(120deg, #eafaff 20%, #fff 55%, #ffe6f9);
+            padding: clamp(24px, 5vw, 64px);
+            min-height: 360px
+        }
+
+        .hero:before,
+        .portrait:before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(#0084e91a 1px, transparent 1px), linear-gradient(90deg, #0084e91a 1px, transparent 1px);
+            background-size: 22px 22px;
+            pointer-events: none
+        }
+
+        .hero>* {
+            position: relative
+        }
+
+        .eyebrow {
+            font: 700 12px 'Space Grotesk', sans-serif;
+            letter-spacing: 2px;
+            color: #0084e9
+        }
+
+        h1 {
+            font: 700 clamp(52px, 9vw, 112px)/.85 'Space Grotesk', sans-serif;
+            letter-spacing: -.07em;
+            margin: 24px 0;
+            color: #0084e9
+        }
+
+        h2 {
+            font: 700 32px 'Space Grotesk', sans-serif;
+            margin: 38px 0 12px
+        }
+
+        h3 {
+            margin: 8px 0
+        }
+
+        .hero p {
+            max-width: 570px;
+            line-height: 1.9
+        }
+
+        .pill {
+            display: inline-block;
+            background: #c1f900;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 800
+        }
+
+        .cta {
+            border: 0;
+            background: #0084e9;
+            color: white;
+            border-radius: 24px;
+            padding: 12px 24px;
+            font-weight: 600
+        }
+
+        .stats,
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 20px
+        }
+
+        .stat,
+        .card,
+        .panel {
+            border: 1px solid #0084e9;
+            border-radius: 16px;
+            overflow: hidden;
+            background: white
+        }
+
+        .stat {
+            padding: 20px
+        }
+
+        .stat strong {
+            display: block;
+            font: 700 40px 'Space Grotesk';
+            color: #0084e9
+        }
+
+        .bar {
+            padding: 9px 14px;
+            border-bottom: 1px solid #0084e9;
+            background: #e8faff;
+            font: 700 12px 'Space Grotesk';
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .body {
+            padding: 20px;
+            line-height: 1.8
+        }
+
+        details {
+            border-bottom: 1px solid #d8e9f5;
+            padding: 14px 0
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        td,
+        th {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #e3edf5
+        }
+
+        .portrait {
+            height: 220px;
+            position: relative;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, #e6faff, #fff, #ffdafa);
+            overflow: hidden
+        }
+
+        .portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 25%; z-index:2; }
+        .portrait img[hidden] { display:none; }
+        .portrait svg {
+            width: 100%;
+            height: 100%;
+            position: absolute
+        }
+
+        .portrait span {
+            position: absolute;
+            bottom: 10px;
+            left: 12px;
+            font: 700 11px 'Space Grotesk';
+            letter-spacing: 2px
+        }
+
+        .card .body {
+            padding: 15px
+        }
+
+        .card h3 {
+            font-size: 22px
+        }
+
+        .card small {
+            color: #416b91
+        }
+
+        .support {
+            width: 100%;
+            border: 1px solid #ff5adc;
+            background: #fff0fb;
+            border-radius: 25px;
+            padding: 10px;
+            font-weight: 600;
+            margin-top: 10px
+        }
+
+        .support:hover {
+            background: #ff5adc;
+            color: #173759
+        }
+
+        .filter {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .livebanner {
+            background: #c1f900;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 16px;
+            cursor: pointer;
+            font-weight: 600
+        }
+
+        .screen {
+            aspect-ratio: 16/9;
+            background: radial-gradient(circle, #fff, #c5f5ff);
+            display: grid;
+            place-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .screen h2 {
+            margin: 0;
+            color: #0084e9;
+            font-size: clamp(30px, 7vw, 70px)
+        }
+
+        .chat {
+            height: 240px;
+            overflow: auto;
+            padding: 15px;
+            background: #f7fbff
+        }
+
+        .chat p {
+            margin: 8px 0;
+            font-size: 13px
+        }
+
+        .chat b {
+            color: #0084e9;
+            margin-right: 10px
+        }
+
+        .audio {
+            position: fixed;
+            bottom: max(12px, env(safe-area-inset-bottom));
+            right: 16px;
+            z-index: 8;
+            background: white;
+            border: 1px solid #0084e9;
+            border-radius: 30px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 20px #0084e922
+        }
+
+        .audio button {
+            border: 0;
+            background: #0084e9;
+            color: white;
+            border-radius: 50%;
+            width: 34px;
+            height: 34px
+        }
+
+        .audio input {
+            width: 80px
+        }
+
+        dialog {
+            border: 2px solid #ff5adc;
+            border-radius: 24px;
+            width: min(420px, 90vw);
+            padding: 0;
+            color: #173759;
+            text-align: center
+        }
+
+        dialog::backdrop {
+            background: #17375966;
+            backdrop-filter: blur(4px)
+        }
+
+        dialog .body {
+            padding: 30px
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #416b91;
+            font-size: 12px
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        @media(max-width:650px) {
+            header {
+                flex-wrap: wrap;
+                padding: 10px 14px
+            }
+
+            .logo {
+                font-size: 24px
+            }
+
+            nav button {
+                padding: 6px 12px;
+                font-size: 12px
+            }
+
+            main {
+                padding: 14px
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px
+            }
+
+            .portrait {
+                height: 160px
+            }
+
+            .card .body {
+                padding: 10px
+            }
+
+            .card h3 {
+                font-size: 18px
+            }
+
+            .stat {
+                padding: 12px
+            }
+
+            .stat strong {
+                font-size: 28px
+            }
+
+            .stat small {
+                font-size: 10px
+            }
+
+            .audio {
+                left: 12px;
+                right: 12px;
+                justify-content: center
+            }
+
+            .hero {
+                min-height: 0
+            }
+
+            .body {
+                padding: 14px
+            }
+
+            td,
+            th {
+                padding: 6px;
+                font-size: 11px
+            }
+        }
+
+        @media(prefers-reduced-motion:no-preference) {
+            .card {
+                transition: transform .2s
+            }
+
+            .card:hover {
+                transform: translateY(-4px)
+            }
+        }
+
+        .logo svg {
+            width: 180px;
+            height: auto;
+            display: block
+        }
+
+        .landing-mode {
+            padding-bottom: 0
+        }
+
+        .landing-window {
+            border: 2px solid #0084e9;
+            border-radius: 24px;
+            overflow: hidden;
+            background: radial-gradient(ellipse at top right, #ff5adc33, transparent 50%), linear-gradient(140deg, #5ff2ee33, #fff 55%)
+        }
+
+        .landing-content {
+            padding: clamp(22px, 6vw, 80px);
+            max-width: 900px;
+            margin: auto
+        }
+
+        .landing-mark svg {
+            width: min(290px, 100%)
+        }
+
+        .landing-content h1 {
+            font-size: clamp(40px, 8vw, 95px);
+            line-height: .95
+        }
+
+        .landing-content p {
+            max-width: 660px;
+            line-height: 1.9
+        }
+
+        .landing-note {
+            display: block;
+            margin-top: 12px
+        }
+
+        .landing-content .eyebrow {
+            margin-top: 20px
+        }
+
+        .live-state {
+            background: #e5faff;
+            color: #0068b8
+        }
+
+        .live-state.on-air {
+            background: #c1f900;
+            color: #173759
+        }
+
+        .stat .live-stat {
+            font-size: clamp(14px, 2.4vw, 27px);
+            padding: 8px;
+            border-radius: 10px;
+            line-height: 1.3
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 24px;
+            align-items: center
+        }
+
+        .about-grid figure {
+            margin: 0
+        }
+
+        .about-grid svg {
+            width: 100%;
+            display: block
+        }
+
+        .about-grid figcaption {
+            font-size: 10px;
+            color: #416b91
+        }
+
+        .about-grid p {
+            margin: 12px 0
+        }
+
+        .quote {
+            color: var(--accent);
+            font-weight: 800;
+            line-height: 1.5
+        }
+
+        .bio,
+        .ability {
+            font-size: 14px;
+            line-height: 1.5
+        }
+
+        .card .body {
+            overflow-wrap: anywhere
+        }
+
+        .card .body>small:first-child {
+            font-weight: 700;
+            letter-spacing: 1px
+        }
+
+        .card h3 {
+            margin: 3px 0 8px
+        }
+
+        .card .body>div:last-of-type {
+            font-size: 13px
+        }
+
+        @media(max-width:650px) {
+            .logo svg {
+                width: 135px
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr
+            }
+
+            .cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            .card .bar {
+                font-size: 10px;
+                padding: 7px;
+                letter-spacing: 0;
+                gap: 4px
+            }
+
+            .card .body {
+                padding: 9px
+            }
+
+            .card .quote {
+                font-size: 13px
+            }
+
+            .bio,
+            .ability {
+                font-size: 12px
+            }
+
+            .card .support {
+                font-size: 11px;
+                padding: 8px 3px
+            }
+
+            .portrait span {
+                font-size: 8px;
+                letter-spacing: 0
+            }
+
+            .stats {
+                gap: 6px
+            }
+
+            .stat {
+                padding: 8px
+            }
+
+            .stat .live-stat {
+                font-size: 12px
+            }
+
+            .landing-content h1 {
+                overflow-wrap: anywhere
+            }
+
+            table {
+                table-layout: fixed;
+                overflow-wrap: anywhere
+            }
+
+            body {
+                padding-bottom: calc(110px + env(safe-area-inset-bottom))
+            }
+
+            .landing-mode {
+                padding-bottom: 0
+            }
+        }
+
+        body {
+            color: #24364c;
+            background: #fff;
+            font-weight: 400
+        }
+
+        main {
+            max-width: 1160px
+        }
+
+        header {
+            border-bottom: 1px solid #d9eaf7;
+            box-shadow: 0 3px 18px #0084e90a
+        }
+
+        h2 {
+            letter-spacing: -.035em;
+            color: #173759
+        }
+
+        main section>h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        main section>h2:after {
+            content: '';
+            height: 2px;
+            flex: 1;
+            background: linear-gradient(90deg, #00dbff, #ff5adc, transparent)
+        }
+
+        .panel,
+        .card,
+        .stat {
+            border: 1px solid #b9d9ed;
+            border-radius: 14px;
+            box-shadow: 0 0 0 2px #00dbff12, 0 5px 18px #5794ff0c
+        }
+
+        .card {
+            position: relative
+        }
+
+        .card:hover {
+            border-color: #00dbff;
+            box-shadow: 0 0 14px #00dbff30
+        }
+
+        .bar {
+            background: #fff;
+            border-bottom: 1px solid #d9eaf7;
+            box-shadow: inset 3px 0 #00dbff
+        }
+
+        .hero {
+            background: linear-gradient(115deg, #fff 30%, #f1fcff 75%, #fff5fc);
+            border: 1px solid #00b7e9;
+            box-shadow: 0 0 0 3px #00dbff15
+        }
+
+        .hero:before {
+            opacity: .35
+        }
+
+        .cta,
+        .support {
+            background: #fff;
+            color: #0068b8;
+            border: 1px solid #0084e9;
+            box-shadow: 0 0 8px #00dbff35;
+            font-weight: 700
+        }
+
+        .cta:hover,
+        .support:hover {
+            background: #eafaff
+        }
+
+        .pill {
+            background: #f5ffd7;
+            border: 1px solid #a5d600;
+            color: #354600
+        }
+
+        .floor {
+            background: #fff !important;
+            border: 1px solid #c3dceb !important;
+            box-shadow: inset 3px 0 #00dbff
+        }
+
+        .floor b {
+            min-width: 85px;
+            color: #0068b8;
+            background: #f0faff !important;
+            font-size: 15px
+        }
+
+        .floor small {
+            line-height: 1.6
+        }
+
+        .floor:last-child {
+            box-shadow: inset 3px 0 #ff5adc
+        }
+
+        .broadcast-notice {
+            margin: 16px;
+            padding: 14px 16px;
+            border: 1px solid #b8d9ee;
+            border-left: 4px solid #0084e9;
+            background: #f5fbff;
+            font-size: 13px
+        }
+
+        .broadcast-notice p {
+            margin: 6px 0 0
+        }
+
+        .schedule {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 5px;
+            padding: 12px
+        }
+
+        .schedule div {
+            border: 1px solid #d9eaf7;
+            border-radius: 8px;
+            text-align: center;
+            padding: 8px 2px;
+            font-size: 11px
+        }
+
+        .schedule b,
+        .schedule span {
+            display: block
+        }
+
+        .schedule .today {
+            border-color: #0084e9;
+            box-shadow: 0 0 8px #00dbff55;
+            background: #f0fcff
+        }
+
+        .screen {
+            background: radial-gradient(ellipse at center, #f0faff, #fff) !important;
+            color: #173759 !important;
+            border-bottom: 1px solid #b9d9ed
+        }
+
+        .screen h2 {
+            color: #0084e9 !important
+        }
+
+        .screen p {
+            color: #405b73 !important
+        }
+
+        @media(max-width:600px) {
+            .floor b {
+                min-width: 66px;
+                font-size: 12px
+            }
+
+            .schedule {
+                gap: 3px;
+                padding: 8px
+            }
+
+            .schedule div {
+                font-size: 10px
+            }
+
+            .floor small {
+                font-size: 12px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+
+        .mall-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 20px
+        }
+
+        .mall-art {
+            height: 120px;
+            display: grid;
+            place-items: center;
+            font-size: 64px;
+            color: #0084e9;
+            background: linear-gradient(135deg, #f4fdff, #fff4fc);
+            border-bottom: 1px solid #5ff2ee
+        }
+
+        .mall-grid .support {
+            margin-top: 12px
+        }
+
+        .chat p.system {
+            color: #9b267e;
+            background: #fff0fa;
+            padding: 6px
+        }
+
+        .chat p.user {
+            background: #eafaff;
+            padding: 5px
+        }
+
+        @media(max-width:600px) {
+            .mall-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            nav {
+                flex-wrap: wrap
+            }
+
+            nav button {
+                font-size: 12px;
+                padding: 6px
+            }
+        }
+
+        .star-cta {
+            font-size: clamp(18px, 3vw, 25px);
+            padding: 15px 32px;
+            background: #c1f900 !important;
+            color: #173759 !important;
+            border: 2px solid #0084e9 !important;
+            box-shadow: none !important
+        }
+
+        .review {
+            white-space: pre-line;
+            background: #f1faff;
+            border-left: 3px solid #00dbff;
+            padding: 12px;
+            text-align: left;
+            border-radius: 8px
+        }
+
+        .audio select {
+            max-width: 115px;
+            font-size: 11px
+        }
+
+        .audio {
+            max-width: calc(100vw - 20px);
+            flex-wrap: wrap
+        }
+
+        .rank-list {
+            display: grid;
+            gap: 8px;
+            padding: 14px
+        }
+
+        .rank-row {
+            display: grid;
+            grid-template-columns: 44px minmax(0, 1fr) 70px 46px;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1px solid #cce4f7;
+            border-radius: 12px;
+            background: #fff
+        }
+
+        .rank-row.top {
+            border-color: #00bce9;
+            box-shadow: 0 0 10px #00dbff20
+        }
+
+        .rank-no {
+            font: 700 23px Oxanium, sans-serif;
+            color: #0084e9
+        }
+
+        .rank-name {
+            font-weight: 800;
+            overflow-wrap: anywhere
+        }
+
+        .rank-name small {
+            display: block;
+            font-size: 10px;
+            color: #637b90;
+            font-weight: 400
+        }
+
+        .rank-faction {
+            font: 700 11px Oxanium, sans-serif
+        }
+
+        .rank-change {
+            text-align: right;
+            font-weight: 800;
+            font-size: 12px
+        }
+
+        .rank-caption {
+            padding: 0 14px 14px;
+            color: #637b90;
+            font-size: 12px
+        }
+
+        .rank-row .up {
+            color: #087e66
+        }
+
+        .rank-row .down {
+            color: #b32a82
+        }
+
+        @media(max-width:480px) {
+            .rank-row {
+                grid-template-columns: 32px minmax(0, 1fr) 54px 36px;
+                padding: 9px 7px;
+                gap: 5px
+            }
+
+            .rank-no {
+                font-size: 20px
+            }
+        }
+
+        .screen .broadcast-video {
+            position: relative;
+            width: 100%;
+            max-width: 960px;
+            margin: auto;
+            aspect-ratio: 16/9;
+            background: #131d3a;
+            overflow: hidden;
+            border-radius: 8px
+        }
+
+        .broadcast-video video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain
+        }
+
+        .broadcast-video video[hidden] {
+            display: none
+        }
+
+        .broadcast-video .pill {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 1
+        }
+
+        .video-fallback {
+            padding: 20% 0;
+            color: white
+        }
+
+        .screen:has(.broadcast-video) {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .screen:has(.broadcast-video) p {
+            margin: 0
+        }
+    </style>
+    <style>
+        body.landing-mode main {
+            max-width: none;
+            padding: 0
+        }
+
+        #landing .landing-window {
+            min-height: 100svh;
+            border: 0;
+            border-radius: 0;
+            position: relative;
+            display: grid;
+            place-items: center;
+            isolation: isolate;
+            overflow: hidden;
+            background: #e5faff
+        }
+
+        .duel {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2
+        }
+
+        .landing-window:after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, #d8f5ffb8, #ffffffdf 48%, #ffe0f5b8);
+            z-index: -1;
+            backdrop-filter: blur(2px)
+        }
+
+        .landing-content {
+            text-align: center;
+            padding: 40px 22px 100px;
+            max-width: 780px
+        }
+
+        .landing-content p {
+            margin: 14px auto
+        }
+
+        .landing-mark svg {
+            margin: auto
+        }
+
+        .landing-content h1 {
+            font-size: clamp(38px, 7vw, 82px)
+        }
+
+        .landing-status {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid #0084e9;
+            border-radius: 40px;
+            padding: 12px 24px;
+            font-weight: 800;
+            white-space: nowrap;
+            box-shadow: none
+        }
+
+        .floor-guide {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 28px;
+            padding: 24px;
+            align-items: center;
+            background: linear-gradient(135deg, #e5faff, #fff 70%)
+        }
+
+        .tower {
+            border: 2px solid #0084e9;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 8px 8px 0 #5ff2ee
+        }
+
+        .floor {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px;
+            background: white;
+            border-bottom: 1px solid #b9e4fa
+        }
+
+        .floor:nth-child(odd) {
+            background: #effaff
+        }
+
+        .floor:last-child {
+            border: 0;
+            background: #eae9ff
+        }
+
+        .floor b {
+            font: 700 24px Space Grotesk, sans-serif;
+            color: #0084e9;
+            min-width: 42px
+        }
+
+        .floor span {
+            flex: 1
+        }
+
+        .floor strong,
+        .floor small {
+            display: block
+        }
+
+        .floor strong {
+            font-size: 12px;
+            letter-spacing: 1px
+        }
+
+        .floor small {
+            font-size: 12px
+        }
+
+        .floor i {
+            color: #ff5adc
+        }
+
+        .floor-side h3 {
+            font-size: clamp(22px, 3vw, 38px);
+            line-height: 1.4
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 8px;
+            padding: 12px
+        }
+
+        .chat-form input {
+            min-width: 0;
+            flex: 1;
+            border: 1px solid #0084e9;
+            border-radius: 24px;
+            padding: 10px 14px;
+            font: inherit
+        }
+
+        .chat-note {
+            display: block;
+            padding: 0 14px 12px;
+            color: #416b91
+        }
+
+        @media(max-width:650px) {
+            .floor-guide {
+                grid-template-columns: 1fr;
+                padding: 14px;
+                gap: 20px
+            }
+
+            .floor-side {
+                order: -1
+            }
+
+            .landing-content {
+                padding: 32px 20px 100px
+            }
+
+            .landing-content p {
+                font-size: 14px
+            }
+
+            .landing-status {
+                bottom: 20px
+            }
+
+            .landing-content h1 {
+                font-size: clamp(36px, 10vw, 60px)
+            }
+        }
+
+        body {
+            color: #24364c;
+            background: #fff;
+            font-weight: 400
+        }
+
+        main {
+            max-width: 1160px
+        }
+
+        header {
+            border-bottom: 1px solid #d9eaf7;
+            box-shadow: 0 3px 18px #0084e90a
+        }
+
+        h2 {
+            letter-spacing: -.035em;
+            color: #173759
+        }
+
+        main section>h2 {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        main section>h2:after {
+            content: '';
+            height: 2px;
+            flex: 1;
+            background: linear-gradient(90deg, #00dbff, #ff5adc, transparent)
+        }
+
+        .panel,
+        .card,
+        .stat {
+            border: 1px solid #b9d9ed;
+            border-radius: 14px;
+            box-shadow: 0 0 0 2px #00dbff12, 0 5px 18px #5794ff0c
+        }
+
+        .card {
+            position: relative
+        }
+
+        .card:hover {
+            border-color: #00dbff;
+            box-shadow: 0 0 14px #00dbff30
+        }
+
+        .bar {
+            background: #fff;
+            border-bottom: 1px solid #d9eaf7;
+            box-shadow: inset 3px 0 #00dbff
+        }
+
+        .hero {
+            background: linear-gradient(115deg, #fff 30%, #f1fcff 75%, #fff5fc);
+            border: 1px solid #00b7e9;
+            box-shadow: 0 0 0 3px #00dbff15
+        }
+
+        .hero:before {
+            opacity: .35
+        }
+
+        .cta,
+        .support {
+            background: #fff;
+            color: #0068b8;
+            border: 1px solid #0084e9;
+            box-shadow: 0 0 8px #00dbff35;
+            font-weight: 700
+        }
+
+        .cta:hover,
+        .support:hover {
+            background: #eafaff
+        }
+
+        .pill {
+            background: #f5ffd7;
+            border: 1px solid #a5d600;
+            color: #354600
+        }
+
+        .floor {
+            background: #fff !important;
+            border: 1px solid #c3dceb !important;
+            box-shadow: inset 3px 0 #00dbff
+        }
+
+        .floor b {
+            min-width: 85px;
+            color: #0068b8;
+            background: #f0faff !important;
+            font-size: 15px
+        }
+
+        .floor small {
+            line-height: 1.6
+        }
+
+        .floor:last-child {
+            box-shadow: inset 3px 0 #ff5adc
+        }
+
+        .broadcast-notice {
+            margin: 16px;
+            padding: 14px 16px;
+            border: 1px solid #b8d9ee;
+            border-left: 4px solid #0084e9;
+            background: #f5fbff;
+            font-size: 13px
+        }
+
+        .broadcast-notice p {
+            margin: 6px 0 0
+        }
+
+        .schedule {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 5px;
+            padding: 12px
+        }
+
+        .schedule div {
+            border: 1px solid #d9eaf7;
+            border-radius: 8px;
+            text-align: center;
+            padding: 8px 2px;
+            font-size: 11px
+        }
+
+        .schedule b,
+        .schedule span {
+            display: block
+        }
+
+        .schedule .today {
+            border-color: #0084e9;
+            box-shadow: 0 0 8px #00dbff55;
+            background: #f0fcff
+        }
+
+        .screen {
+            background: radial-gradient(ellipse at center, #f0faff, #fff) !important;
+            color: #173759 !important;
+            border-bottom: 1px solid #b9d9ed
+        }
+
+        .screen h2 {
+            color: #0084e9 !important
+        }
+
+        .screen p {
+            color: #405b73 !important
+        }
+
+        @media(max-width:600px) {
+            .floor b {
+                min-width: 66px;
+                font-size: 12px
+            }
+
+            .schedule {
+                gap: 3px;
+                padding: 8px
+            }
+
+            .schedule div {
+                font-size: 10px
+            }
+
+            .floor small {
+                font-size: 12px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+
+        .mall-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 20px
+        }
+
+        .mall-art {
+            height: 120px;
+            display: grid;
+            place-items: center;
+            font-size: 64px;
+            color: #0084e9;
+            background: linear-gradient(135deg, #f4fdff, #fff4fc);
+            border-bottom: 1px solid #5ff2ee
+        }
+
+        .mall-grid .support {
+            margin-top: 12px
+        }
+
+        .chat p.system {
+            color: #9b267e;
+            background: #fff0fa;
+            padding: 6px
+        }
+
+        .chat p.user {
+            background: #eafaff;
+            padding: 5px
+        }
+
+        @media(max-width:600px) {
+            .mall-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr))
+            }
+
+            nav {
+                flex-wrap: wrap
+            }
+
+            nav button {
+                font-size: 12px;
+                padding: 6px
+            }
+        }
+
+        .star-cta {
+            font-size: clamp(18px, 3vw, 25px);
+            padding: 15px 32px;
+            background: #c1f900 !important;
+            color: #173759 !important;
+            border: 2px solid #0084e9 !important;
+            box-shadow: none !important
+        }
+
+        .review {
+            white-space: pre-line;
+            background: #f1faff;
+            border-left: 3px solid #00dbff;
+            padding: 12px;
+            text-align: left;
+            border-radius: 8px
+        }
+
+        .audio select {
+            max-width: 115px;
+            font-size: 11px
+        }
+
+        .audio {
+            max-width: calc(100vw - 20px);
+            flex-wrap: wrap
+        }
+
+        /* v07: continuous landing canvas and rounded display typography */
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            font-weight: 400
+        }
+
+        h1,
+        h2,
+        .floor-side h3 {
+            font-family: 'Oxanium', 'Gowun Dodum', 'Noto Sans KR', sans-serif;
+            font-weight: 600;
+            letter-spacing: -.025em
+        }
+
+        h1,
+        .landing-content h1 {
+            line-height: 1.02
+        }
+
+        h2 {
+            line-height: 1.2
+        }
+
+        body.landing-mode .site-footer {
+            display: none
+        }
+
+        #landing .landing-window {
+            grid-template-rows: 1fr auto;
+            align-items: center;
+            min-height: 100svh
+        }
+
+        #landing .landing-content {
+            padding: 40px 22px 22px;
+            width: 100%
+        }
+
+        #landing .landing-status {
+            position: static;
+            transform: none;
+            display: block;
+            margin: 18px auto 0;
+            white-space: normal;
+            max-width: 100%
+        }
+
+        #landing .landing-footer {
+            width: 100%;
+            background: transparent;
+            padding: 16px 16px 24px;
+            color: #416b91;
+            align-self: end
+        }
+
+        @media(max-width:650px) {
+            #landing .landing-content {
+                padding: 28px 20px 18px
+            }
+
+            #landing .landing-footer {
+                padding: 12px 12px 20px
+            }
+
+            h2 {
+                font-size: clamp(24px, 6vw, 32px)
+            }
+        }
+    </style>
+    <style>
+        .ranking-section {
+            margin: 28px 0;
+            padding: 18px;
+            background: #eef2ff;
+            border: 1px solid #5794ff;
+            border-radius: 18px
+        }
+
+        .ranking-section h2 {
+            margin-top: 0
+        }
+
+        .ranking-section .panel {
+            background: transparent;
+            box-shadow: none;
+            border: 0
+        }
+
+        .ranking-section .bar {
+            background: transparent;
+            box-shadow: none
+        }
+
+        .ranking-section .rank-row {
+            background: #fff;
+            box-shadow: none
+        }
+
+        .ranking-section .rank-row.top {
+            border-color: #00bce9;
+            box-shadow: none
+        }
+
+        @media(max-width:480px) {
+            .ranking-section {
+                padding: 10px
+            }
+
+            .ranking-section .rank-list {
+                padding: 8px 0
+            }
+        }
+    </style>
+    <style>
+        .star-cta {
+            background: white !important;
+            color: #0084e9 !important;
+            font-family: Oxanium, sans-serif !important
+        }
+
+        nav button {
+            color: #0084e9
+        }
+
+        nav button.active {
+            color: #0084e9;
+            background: #e8f6ff
+        }
+
+        .leader-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 12px 0
+        }
+
+        .leader-tabs button {
+            border: 1px solid #5794ff;
+            background: white;
+            color: #0084e9;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600
+        }
+
+        .leader-tabs button.selected {
+            background: #e8f6ff;
+            border-color: #0084e9
+        }
+
+        .podium {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            align-items: end;
+            margin: 12px 0
+        }
+
+        .podium-card {
+            background: white;
+            border: 1px solid #5794ff;
+            border-radius: 10px;
+            padding: 8px;
+            text-align: center;
+            display: grid;
+            gap: 5px;
+            min-width: 0
+        }
+
+        .podium-card b {
+            font: 700 25px Oxanium, sans-serif;
+            color: #0084e9
+        }
+
+        .podium-card:nth-child(2) {
+            border-color: #ff5adc;
+            padding-top: 18px
+        }
+
+        .rank-portrait {
+            position: relative;
+            aspect-ratio: 3/4;
+            background: #eef2ff;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 6px
+        }
+
+        .rank-portrait span {
+            font-size: clamp(9px, 2vw, 14px);
+            color: #5794ff
+        }
+
+        .rank-portrait img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            inset: 0
+        }
+
+        .rank-portrait img[hidden] {
+            display: none
+        }
+
+        #leaderboard .panel {
+            margin-bottom: 16px
+        }
+
+        #noticePane[hidden],
+        #rankPane[hidden] {
+            display: none
+        }
+    </style>
+    <style>
+        #noticePane {
+            margin-top: 28px
+        }
+
+        .podium-card:first-child {
+            margin-top: 12px
+        }
+
+        .podium-card:nth-child(2) {
+            border: 2px solid #ff5adc
+        }
+
+        .podium-card:nth-child(2) b {
+            color: #b32a82
+        }
+    </style>
+    <style>
+        .viewership-list {
+            display: grid;
+            gap: 6px
+        }
+
+        .viewership-row {
+            display: grid;
+            grid-template-columns: 30px minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border: 1px solid #dce6f5;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 13px
+        }
+
+        .viewership-row b,
+        .viewership-row strong {
+            font-family: Oxanium, sans-serif;
+            color: #0084e9
+        }
+
+        .viewership-row small {
+            font-size: 10px;
+            white-space: nowrap
+        }
+    </style>
+    <style>
+        header a.logo {
+            text-decoration: none;
+            display: block
+        }
+
+        header a.logo:focus-visible {
+            outline: 2px solid #0084e9;
+            outline-offset: 4px;
+            border-radius: 4px
+        }
+    </style>
+    <style>
+        .chat-guide-bar {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 9px
+        }
+
+        .chat-guide-bar .chat-guide-button {
+            display: inline-grid;
+            place-items: center;
+            width: 25px;
+            height: 25px;
+            padding: 0;
+            border: 1px solid #0084e9;
+            border-radius: 50%;
+            background: #fff;
+            color: #0084e9;
+            font: 700 16px Oxanium, sans-serif;
+            flex: none
+        }
+
+        .chat-guide-button:focus-visible,
+        #chatGuide button:focus-visible {
+            outline: 2px solid #0084e9;
+            outline-offset: 3px
+        }
+
+        #chatGuide {
+            width: min(520px, 92vw);
+            max-height: 85vh;
+            max-height: 85dvh;
+            border: 1px solid #5794ff;
+            border-radius: 16px;
+            text-align: left;
+            overflow: auto;
+            background: #fff
+        }
+
+        #chatGuide .bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #0084e9;
+            background: #eef2ff
+        }
+
+        #chatGuide .bar button {
+            background: white;
+            border: 1px solid #5794ff;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            padding: 0;
+            color: #0084e9
+        }
+
+        #chatGuide .body {
+            padding: 20px;
+            font-size: 13px;
+            line-height: 1.7
+        }
+
+        #chatGuide h3 {
+            font-size: 15px;
+            color: #0084e9;
+            margin: 18px 0 6px
+        }
+
+        #chatGuide p {
+            margin: 6px 0
+        }
+
+        #chatGuide table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        #chatGuide td,
+        #chatGuide th {
+            padding: 6px 8px;
+            border-bottom: 1px solid #e0e9f8;
+            text-align: left
+        }
+
+        #chatGuide th {
+            background: #eef2ff
+        }
+
+        #chatGuide .guide-note {
+            font-size: 12px;
+            color: #416b91;
+            margin: 16px 0
+        }
+
+        #chatGuide .guide-close {
+            display: block;
+            margin: 12px auto 0
+        }
+    </style>
+    <style>
+        .chat-guide-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: auto;
+            height: auto;
+            min-height: 30px;
+            padding: 5px 10px;
+            border: 1px solid #779900;
+            border-radius: 7px;
+            background: #c1f900;
+            color: #243400;
+            font: 700 12px "Noto Sans KR", sans-serif;
+            box-shadow: none;
+            white-space: nowrap
+        }
+
+        .guide-mark {
+            display: inline-grid;
+            place-items: center;
+            width: 17px;
+            height: 17px;
+            border: 1px solid currentColor;
+            border-radius: 50%;
+            font-weight: 900
+        }
+
+        .hidden-hints {
+            background: #f2f8ff;
+            border: 1px solid #5794ff;
+            border-radius: 10px;
+            padding: 12px;
+            margin: 12px 0;
+            color: #173759
+        }
+
+        .hidden-hints b {
+            color: #0068b8
+        }
+
+        .hint-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px
+        }
+
+        .hint-chips span {
+            background: #fff;
+            border: 1px solid #a6c8ff;
+            border-radius: 5px;
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: 600
+        }
+    </style>
+    <style>
+        .chat-guide-wrap {
+            padding: 8px 10px;
+            background: #fff;
+            min-width: 0
+        }
+
+        .chat-guide-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 48px;
+            height: auto;
+            padding: 8px 10px;
+            background: #fff0fa;
+            color: #b52582;
+            border: 1px solid #ff5adc;
+            border-radius: 8px;
+            box-shadow: none;
+            text-align: left;
+            font-family: "Noto Sans KR", sans-serif;
+            white-space: normal;
+            cursor: pointer
+        }
+
+        .chat-guide-card .guide-symbol {
+            display: block;
+            width: 20px;
+            height: 20px;
+            flex: 0 0 20px;
+            align-self: center;
+        }
+
+        .chat-guide-card .guide-copy {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            flex-direction: column;
+            gap: 2px;
+            line-height: 1.35
+        }
+
+        .chat-guide-card .guide-copy strong {
+            font-size: 12px
+        }
+
+        .chat-guide-card .guide-copy small {
+            font-size: 10px;
+            color: #80516f
+        }
+
+        .chat-guide-card .guide-required {
+            font-size: 11px;
+            white-space: nowrap;
+            color: #b52582;
+            flex: none
+        }
+
+        .chat-guide-card:focus-visible {
+            outline: 2px solid #b52582;
+            outline-offset: 2px
+        }
+
+        @media(max-width:360px) {
+            .chat-guide-wrap {
+                padding: 6px
+            }
+
+            .chat-guide-card {
+                gap: 5px;
+                padding: 7px 6px
+            }
+
+            .chat-guide-card .guide-copy small {
+                font-size: 9px
+            }
+        }
+    
+        /* SHINE ON main banner */
+        #home .hero {
+            background: url('./images/shine-on.webp') no-repeat center right;
+            background-size: cover;
+        }
+        #home .hero::before {
+            background: linear-gradient(90deg, rgba(234,250,255,.74) 0%, rgba(234,250,255,.36) 40%, transparent 70%),
+                        linear-gradient(225deg, rgba(174,220,250,.25) 0%, rgba(194,232,255,.12) 38%, transparent 72%);
+            opacity: 1;
+        }
+        #home .hero > svg { display: none; }
+        @media (max-width: 600px) {
+            #home .hero::before {
+                background: linear-gradient(90deg, rgba(234,250,255,.94), rgba(234,250,255,.70) 55%, transparent),
+                            linear-gradient(225deg, rgba(174,220,250,.25), transparent 72%);
+            }
+        }
+    
+#thanks { box-sizing:border-box; width:min(480px,92vw); max-height:90vh; max-height:90dvh; overflow-y:auto; background:#fff; }
+#thanks .body { padding:16px 20px 22px; }
+#thanksPortrait { display:block; width:100%; height:auto; max-height:none; margin:0 auto; }
+#thanksPortraitFrame { width:100%; max-height: min(51.3vh, 423.225px); max-height: min(51.3vh, 423.225px); overflow:hidden; margin:0 auto 8px; border-radius:14px; background:#f2faff; }
+#thanksPortraitFrame:has(#thanksPortrait[hidden]) { display:none; }
+#thanksPortrait[hidden] { display:none; }
+#thanks #message { overflow-wrap:anywhere; }
+@media (max-width: 600px) {
+  #thanks .body { padding: 8px 14px 12px; }
+  #thanksPortraitFrame { max-height: max(108px, min(51.3vh, calc(121.5vh - 337.5px))); max-height: max(108px, min(51.5dvh, calc(121.5dvh - 337.5px))); margin-bottom: 4px; }
+  #thanks .thanks-heart { font-size: 30px !important; line-height: 1.1; }
+  #thanks-title { font-size: 22px; line-height: 1.2; }
+  #thanks #message, #thanks #sender { margin: 6px 0; font-size: 13px; line-height: 1.4; }
+  #thanks .cta { padding: 8px 18px; }
+}
+
+</style>
+<style>
+/* DEPTH 0 — day/night campus */
+#landing .landing-window {
+    background: #e5faff url('./images/lumina-landing.webp') center center / cover no-repeat;
+}
+#landing .duel { display: none; }
+#landing .landing-window::after {
+    background: radial-gradient(ellipse at center, rgba(255,255,255,.91) 0%, rgba(244,250,255,.79) 35%, rgba(230,241,255,.28) 72%, rgba(20,35,70,.12) 100%);
+    backdrop-filter: none;
+}
+#landing .landing-footer { color: #173759; text-shadow: 0 0 8px white, 0 0 4px white; }
+@media (max-width: 650px) {
+    #landing .landing-window { background-position: center center; }
+    #landing .landing-window::after { background: radial-gradient(ellipse at center, rgba(255,255,255,.94), rgba(244,250,255,.82) 48%, rgba(230,241,255,.32) 100%); }
+}
+</style>
+
+<style>
+.lumina-about h3 {font-size:clamp(19px,2.5vw,25px);color:#173759;margin:8px 0 12px}
+.lumina-about p {margin:10px 0;line-height:1.85}
+.lumina-about .about-part {border-top:1px solid #d9eaf7;padding-top:22px;margin-top:22px}
+.about-factions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.about-factions article {padding:14px;border:1px solid #a6d6f5;border-radius:12px;background:#f0faff;color:#0068b8;min-width:0}
+.about-factions article:nth-child(2) {background:#f5f0ff;border-color:#cbb8ed;color:#6945a3}
+.about-factions strong {font:700 17px Oxanium,sans-serif}
+.about-factions p {color:#24364c;margin:6px 0 0}
+.about-rewards {padding:16px;border:1px solid #b9d9ed;border-radius:12px;background:#f8fbff;margin-top:16px}
+@media(max-width:480px){.about-factions{gap:8px}.about-factions article{padding:10px}.about-rewards{padding:10px}.lumina-about p{font-size:13px}}
+</style>
+<style>
+#mall .mall-art {position:relative; height:auto; aspect-ratio:1; overflow:hidden;}
+#mall .mall-art img {position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#f4fbff;}
+#mall .mall-art img[hidden] {display:none;}
+</style>
+<style>
+#home .home-carousel {position:relative; min-width:0; display:grid; grid-template-rows:auto 33px;}
+#home .home-track {grid-area:1 / 1; cursor:grab; user-select:none;}
+#home .home-track.dragging {cursor:grabbing; scroll-snap-type:none;}
+#home .banner-arrow {grid-area:1 / 1; position:relative; top:auto; left:auto; right:auto; transform:none; align-self:center;}
+#home .banner-arrow.prev {justify-self:start; margin-left:4px;}
+#home .banner-arrow.next {justify-self:end; margin-right:4px;}
+#home .banner-dots {grid-area:2 / 1;}
+#home .home-track {display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:24px;}
+#home .home-track::-webkit-scrollbar {display:none;}
+#home .home-track .hero {flex:0 0 100%; min-width:0; scroll-snap-align:start; scroll-snap-stop:always; padding-left:clamp(38px,5vw,64px); padding-right:clamp(38px,5vw,64px);}
+#home .rank-hero {background:#eafaff url('./images/rank-banner.webp') center right / cover no-repeat;}
+#home .live-hero {background:#eafaff url('./images/live-banner.webp') center right / cover no-repeat;}
+.banner-arrow {position:absolute; top:auto; transform:none; display:grid; place-items:center; padding:0; line-height:1; width:34px;height:44px;border:1px solid #b9d9ed;border-radius:12px;background:#ffffffe8;color:#0084e9;font-size:28px;z-index:3;}
+.banner-arrow.prev {left:4px}.banner-arrow.next {right:4px}
+.banner-dots {display:flex;justify-content:center;align-items:center;gap:9px;padding:12px; height:33px; box-sizing:border-box;}
+.banner-dots button {width:9px;height:9px;border:0;border-radius:50%;background:#b9d9ed;padding:0;}
+.banner-dots button[aria-current=true] {background:#0084e9;width:24px;border-radius:10px;}
+@media(max-width:650px){.banner-arrow{display:none}#home .home-track .hero{padding:24px;}#home .home-track h1{font-size:clamp(38px,10vw,65px);}}
+</style>
+<style>
+/* LUMINA broadcast overlay */
+#screen .broadcast-video {flex-shrink:0; isolation:isolate; background:white;}
+#screen:has(.broadcast-video){aspect-ratio:auto;}
+.broadcast-video:has(video[hidden]) .lfx{display:none;}
+.lfx {position:absolute;inset:0;z-index:3;pointer-events:none;color:white;font:600 clamp(9px,1.5vw,14px) Oxanium,'Noto Sans KR',sans-serif;text-align:left;}
+.lfx-corner {position:absolute;width:5%;height:9%;border:2px solid #b19bcf;filter:drop-shadow(0 0 2px white);}
+.lfx-corner:nth-child(1){top:2%;left:2%;border-right:0;border-bottom:0}.lfx-corner:nth-child(2){top:2%;right:2%;border-left:0;border-bottom:0}.lfx-corner:nth-child(3){bottom:2%;left:2%;border-right:0;border-top:0}.lfx-corner:nth-child(4){bottom:2%;right:2%;border-left:0;border-top:0}
+.lfx-brand,.lfx-rec,.lfx-meta {position:absolute;background:#30243cba;border:1px solid #ffffff70;border-radius:6px;padding:5px 9px;}
+.lfx-brand{top:5%;left:4%;letter-spacing:1px}.lfx-rec{top:5%;right:4%}.lfx-rec i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff465e;margin-right:5px;animation:lfxblink 1.4s infinite;}.lfx-meta{top:15%;right:4%;font-size:.85em;}
+.lfx-chat{position:absolute;bottom:5%;left:4%;width:43%;display:flex;flex-direction:column;align-items:flex-start;gap:4px;}.lfx-msg{max-width:100%;background:#30243cb8;border-radius:6px;padding:4px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:lfxmsg 9s both;font-size:.9em;}.lfx-msg b{color:#f1caff;margin-right:6px;}
+.lfx-donation{position:absolute;right:4%;bottom:5%;max-width:48%;background:#f5e6fff0;color:#694283;border:1px solid #c6a8e5;border-radius:7px;padding:6px 9px;animation:lfxmsg 5s both;}
+.lfx-heart{position:absolute;bottom:8%;color:#f78bbd;text-shadow:0 0 3px white;animation:lfxfloat 3.5s ease-out both;font-size:clamp(16px,3vw,30px);}
+@keyframes lfxblink{50%{opacity:.25}}@keyframes lfxmsg{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}@keyframes lfxfloat{0%{opacity:0;transform:translateY(0) scale(.7)}20%{opacity:.85}100%{opacity:0;transform:translateY(-120px) scale(1.2)}}
+@media(max-width:600px){.lfx-brand,.lfx-rec,.lfx-meta{padding:3px 5px}.lfx-chat{width:53%;gap:2px}.lfx-msg{padding:2px 4px}.lfx-meta{top:18%}.lfx-donation{padding:3px 5px}}
+</style>
+<style>.chat-form .live-donate{white-space:nowrap;background:#fff0fa;color:#b52582;border-color:#ff5adc;padding:10px 14px}.chat-form .live-donate:disabled{opacity:.45;cursor:default}@media(max-width:600px){.chat-form{gap:5px}.chat-form .cta{padding:8px 10px;font-size:12px}.chat-form input{font-size:12px;padding:8px}}</style></head>
+
+<body>
+    <header><a class="logo" href="#home" aria-label="루미나 홈으로 이동" onclick="event.preventDefault();go('home')"><svg
+                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 100" role="img" aria-label="LUMINA">
+                <defs>
+                    <linearGradient id="planet" x2="1" y2="1">
+                        <stop stop-color="#5ff2ee" />
+                        <stop offset="1" stop-color="#5794ff" />
+                    </linearGradient>
+                </defs>
+                <circle cx="48" cy="50" r="29" fill="url(#planet)" stroke="#0084e9" stroke-width="3" />
+                <ellipse cx="48" cy="50" rx="44" ry="12" transform="rotate(-27 48 50)" fill="none" stroke="#ff5adc"
+                    stroke-width="6" />
+                <path d="M77 5Q80 20 94 23Q80 26 77 41Q74 26 60 23Q74 20 77 5Z" fill="#c1f900" stroke="#0084e9"
+                    stroke-width="2" stroke-linejoin="round" />
+                <circle cx="14" cy="14" r="4" fill="#ff5adc" /><text x="100" y="64"
+                    font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="900" font-size="47"
+                    letter-spacing="-2" fill="#0084e9">LUMINA!</text><text x="104" y="82" font-family="Arial,sans-serif"
+                    font-size="10" letter-spacing="4" fill="#5794ff">ECLIPSE STAGE</text>
+            </svg></a>
+        <nav><button data-page="home" class="active">홈</button><button data-page="stars">스타 리스트</button><button
+                data-page="leaderboard">랭킹</button><button data-page="live">라이브</button><button data-page="mall">온라인
+                몰</button></nav>
+    </header>
+    <main>
+        <div id="banner" class="livebanner hidden" onclick="go('live')">● LIVE NOW — 솔레이유 멘토의 방송 진행 중! →</div>
+        <section id="landing" hidden>
+            <div class="landing-window"><svg class="duel" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"
+                    aria-label="히어로와 빌런의 대립 임시 삽화" role="img">
+                    <defs>
+                        <linearGradient id="duelbg">
+                            <stop stop-color="#00dbff" />
+                            <stop offset=".5" stop-color="#fff" />
+                            <stop offset="1" stop-color="#ff5adc" />
+                        </linearGradient>
+                    </defs>
+                    <rect width="1200" height="800" fill="url(#duelbg)" />
+                    <g fill="#0084e9" opacity=".35">
+                        <path d="M0 700V440H80V330H150V490H220V280H290V700Z" />
+                        <path d="M0 100L520 400 0 260Z" />
+                    </g>
+                    <g fill="#8a246e" opacity=".35">
+                        <path d="M1200 700V380H1110V470H1040V300H960V450H890V700Z" />
+                        <path d="M1200 100L680 400 1200 260Z" />
+                    </g>
+                    <g stroke="#173759" stroke-width="5" stroke-linejoin="round">
+                        <path d="M90 800L125 460 245 380 340 390 450 480 510 800Z" fill="#eafaff" />
+                        <path d="M130 480L30 800H210L250 440" fill="#5794ff" />
+                        <path d="M245 380L300 470 340 390 320 330H260Z" fill="#f4d5c8" />
+                        <path d="M230 220Q300 150 370 235L355 320 315 370 260 340 230 290Z" fill="#f4d5c8" />
+                        <path d="M220 270Q195 140 320 150L380 210 345 240 310 205 275 260 250 230Z" fill="#fff2a4" />
+                        <path d="M320 270L350 265" fill="none" />
+                        <path d="M690 800L760 480 860 390 955 380 1080 460 1120 800Z" fill="#342d58" />
+                        <path d="M955 380L900 470 860 390 880 330H940Z" fill="#e9c3cb" />
+                        <path d="M970 220Q900 150 830 235L845 320 885 370 940 340 970 290Z" fill="#e9c3cb" />
+                        <path d="M980 280Q1010 130 880 150L815 215 855 250 890 205 925 270 950 230Z" fill="#292445" />
+                        <path d="M850 265L880 270" fill="none" />
+                        <path d="M960 430L1170 800H990L930 470" fill="#8a246e" />
+                    </g>
+                    <g fill="#fff">
+                        <path d="M130 130l12 30 30 12-30 12-12 30-12-30-30-12 30-12Z" />
+                        <path d="M1050 110l12 30 30 12-30 12-12 30-12-30-30-12 30-12Z" />
+                    </g><text x="60" y="740" font-size="70" font-weight="900" fill="#0084e9">HERO</text><text x="1140"
+                        y="740" text-anchor="end" font-size="70" font-weight="900" fill="#8a246e">VILLAIN</text>
+                </svg>
+                <div class="landing-content">
+                    <div class="landing-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 100" role="img"
+                            aria-label="LUMINA">
+                            <defs>
+                                <linearGradient id="planet" x2="1" y2="1">
+                                    <stop stop-color="#5ff2ee" />
+                                    <stop offset="1" stop-color="#5794ff" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="48" cy="50" r="29" fill="url(#planet)" stroke="#0084e9" stroke-width="3" />
+                            <ellipse cx="48" cy="50" rx="44" ry="12" transform="rotate(-27 48 50)" fill="none"
+                                stroke="#ff5adc" stroke-width="6" />
+                            <path d="M77 5Q80 20 94 23Q80 26 77 41Q74 26 60 23Q74 20 77 5Z" fill="#c1f900"
+                                stroke="#0084e9" stroke-width="2" stroke-linejoin="round" />
+                            <circle cx="14" cy="14" r="4" fill="#ff5adc" /><text x="100" y="64"
+                                font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="900" font-size="47"
+                                letter-spacing="-2" fill="#0084e9">LUMINA!</text><text x="104" y="82"
+                                font-family="Arial,sans-serif" font-size="10" letter-spacing="4" fill="#5794ff">ECLIPSE
+                                STAGE</text>
+                        </svg></div>
+                    <div class="eyebrow">WELCOME TO THE ECLIPSE PROJECT / 2056</div>
+                    <h1>THE WORLD<br>IS YOUR STAGE!</h1>
+                    <p>히어로와 빌런, 하나의 무대.<br>48명의 루키. 단 열 개의 티켓.</p>
+                    <p>당신이 응원할 스타는 누구인가요?</p><button class="cta" onclick="go('home');startMusic()">만나러 가기
+                    </button><button class="landing-status live-state" onclick="go('live');startMusic()">라이브 대기
+                        중</button>
+                </div>
+                <footer class="landing-footer">© 2056 LUMINA · ECLIPSE STAGE / FICTIONAL FAN SITE</footer>
+            </div>
+        </section>
+        <section id="home">
+            <div class="home-carousel" aria-label="메인 배너" aria-roledescription="carousel">
+                <div class="home-track" tabindex="0">
+                    <div class="hero"><span class="pill">2056 SEASON ˖ ࣪⊹ OPEN</span>
+                <h1>SHINE<br>ON!</h1>
+                <div class="eyebrow">YOUR STAR, YOUR STAGE.</div>
+                <p>당신의 최애가 세상을 바꿀지도!<br>히어로와 빌런, 서로 다른 운명이 만납니다.</p><button class="cta star-cta"
+                    onclick="go('stars')">MEET YOUR STARS ↗</button><svg viewBox="0 0 400 180"
+                    style="position:absolute;right:0;bottom:0;width:40%;opacity:.22;pointer-events:none" fill="#0084e9">
+                    <path
+                        d="M0 180V100H45V70H85V120H115V45H150V0H165V45H200V120H230V70H270V100H310V50H350V110H400V180Z" />
+                    <path d="M140 180V140H175V180" fill="white" />
+                </svg>
+            </div>
+                    <div class="hero rank-hero"><span class="pill">2056 SEASON · RANKING</span><h1>TODAY<br>RANK</h1><div class="eyebrow">RISE TO THE TOP.</div><p>오늘의 TOP 3는 누구일까요?<br>루키들의 순위를 확인하세요.</p><button class="cta star-cta" onclick="go('leaderboard')">VIEW RANKING ↗</button></div>
+                    <div class="hero live-hero"><span class="pill">LUMINA MEDIA</span><h1>LIVE<br>STREAM</h1><div class="eyebrow">THE STAGE IS LIVE.</div><p>이능력자의 무대를 실시간으로 만나보세요.<br>방송과 팬 채팅에 참여하세요.</p><button class="cta star-cta" onclick="go('live')">WATCH LIVE ↗</button></div>
+                </div>
+                <button class="banner-arrow prev" aria-label="이전 배너"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;pointer-events:none"><path d="M15 6 L9 12 L15 18"/></svg></button><button class="banner-arrow next" aria-label="다음 배너"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;pointer-events:none"><path d="M9 6 L15 12 L9 18"/></svg></button>
+                <div class="banner-dots" aria-label="배너 선택"><button aria-label="SHINE ON" aria-current="true"></button><button aria-label="RANK"></button><button aria-label="LIVE STREAM"></button></div>
+            </div>
+            <div class="stats">
+                <div class="stat"><strong>48</strong><small>ROOKIES</small></div>
+                <div class="stat"><strong>10</strong><small>FINAL STARS</small></div>
+                <div class="stat"><strong class="live-state live-stat">STANDBY</strong><small>방송 상태 · KST</small></div>
+            </div>
+            <h2>ABOUT US</h2>
+            <div class="panel">
+                <div class="bar">LUMINA ACADEMY </div>
+                <div class="body lumina-about">
+                    <div class="about-grid">
+                        <div><div class="eyebrow">01 / THE WORLD</div><h3>2056, 그레이시티</h3><p>초자연적인 힘을 지닌 이능력자들이 존재하는 시대. 히어로와 빌런의 대립은 더 이상 전장의 이야기만이 아닙니다. 그들의 전투와 활약은 실시간으로 중계되며, 대중문화이자 거대한 산업으로 자리 잡았습니다. 대중은 자신이 응원하는 스타에게 후원을 보냅니다.</p></div>
+                        <figure><img src="./images/lumina-campus.webp" alt="루미나 아카데미 전경" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:18px;"></figure>
+                    </div>
+                    <div class="about-part"><div class="eyebrow">02 / HERO &amp; VILLAIN</div><h3>정의와 악의 경계</h3><div class="about-factions"><article><strong>HERO</strong><p>사회의 질서를 수호하는 이능력자.</p></article><article><strong>VILLAIN</strong><p>기존의 질서에 대항하는 이능력자.</p></article></div><p>모든 히어로가 강력한 것은 아니며, 모든 빌런이 악한 것도 아닙니다. 진영은 개인의 힘과 도덕성을 결정하지 않습니다.</p></div>
+                    <div class="about-part"><div class="eyebrow">03 / ECLIPSE ACT</div><h3>이클립스 법안</h3><p>히어로와 빌런의 공존 및 이능력자의 체계적인 육성을 위해 제정된 법안입니다. 빌런에게는 수감 대신 아카데미 입학 후 교화의 기회가 주어지며, 두 진영은 동등한 조건에서 성장하고 경쟁합니다.</p></div>
+                    <div class="about-part"><div class="eyebrow">04 / LUMINA</div><h3>별이 탄생하는 곳, 루미나.</h3><p>이클립스 법안에 따라 설립된 이능력자 통합 아카데미이자 미디어 기업입니다. 매 해 시즌이 존재하며, 올해는 48명의 루키가 소속되어 있습니다. 자유 출퇴근제와 선택적 기숙사를 운영합니다.</p></div>
+                </div>
+            </div>
+            <h2>CAMPUS MAP</h2>
+            <div class="panel">
+                <div class="bar">LUMINA / FLOOR GUIDE </div>
+                <div class="floor-guide">
+                    <div class="tower">
+                        <div class="floor"><b>36–40F</b><span><strong>VIP / ADMIN</strong><small>VIP 스폰서 라운지 ·
+                                    운영진실</small></span></div>
+                        <div class="floor"><b>26–35F</b><span><strong>RESIDENCE</strong><small>고급 기숙사 (1인실·2인실 선택 가능) ·
+                                    멘토실 · 스카이 바</small></span></div>
+                        <div class="floor"><b>16–25F</b><span><strong>LOUNGE / CARE</strong><small>라운지 · 의무실 · 개인
+                                    대기실</small></span></div>
+                        <div class="floor"><b>6–15F</b><span><strong>TRAINING</strong><small>훈련장 · 모의 아레나 ·
+                                    강의실</small></span></div>
+                        <div class="floor"><b>1–5F</b><span><strong>PUBLIC STAGE</strong><small>대강당 · 프레스룸 · 팬미팅 홀 · 루미나
+                                    상점</small></span></div>
+                        <div class="floor"><b>B1–5F</b><span><strong>RESTRICTED</strong><small>장비 개발실 · 출동 게이트 · 일부 보안 구역</small></span></div>
+                    </div>
+                    <div class="floor-side"><span class="eyebrow">EXPLORE LUMINA</span>
+                        <h3>GRAY CITY<br>40F TOWER</h3>
+                        <p>그레이시티 중앙에 위치한 40층 타워. 루미나의 내부 시설을 층별로 확인하세요.</p><small>보안 구역은 허가된 인원만 출입할 수 있습니다.</small>
+                    </div>
+                </div>
+            </div>
+            <h2>RULE BOOK</h2>
+            <div class="panel">
+                <div class="bar">OFFICIAL REGULATIONS </div>
+                <div class="body">
+                    <details>
+                        <summary>01. 통합 랭킹</summary>48명 단일 랭킹. 매일 09:00 갱신. TOP 10만 공개됩니다. 교직원은 평가 제외입니다. 전투·임무·화제성·지지도·누적 성과를 종합 평가합니다.
+                    </details>
+                    <details>
+                        <summary>02. DAY & NIGHT</summary>08:00~19:59 교육 및 훈련. 20:00~07:59 야간 임무 및 자유 활동. 양 진영에 동일한 구조·순찰·치안·사회 공헌 임무를 제공합니다. 참여는 자율이며 개심은 강제하지 않습니다.
+                    </details>
+                    <details>
+                        <summary>03. 야간 전투 구역</summary>야간 루미나 구역은 민간인 출입이 통제되며 연습생 간 교전·탈취·기습·교란이 허용됩니다. 구역 밖 전투는 민간인 피해 위험을 수반합니다. 교내 사적 전투는 금지되며 공식 훈련과 모의전은 허용됩니다.
+                    </details>
+                    <details>
+                        <summary>04. 불살 및 민간인 보호</summary>루미나 관계자의 살인은 금지됩니다. 민간인 신체 및 재산 피해는 금지되며, 실제 사건과 증거에 따라 가해 확정 시 진영과 순위에 관계없이 강력한 제재가 이루어집니다.
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section id="leaderboard" hidden>
+            <h2>LEADERBOARD</h2>
+            <div id="rankPane">
+                <div class="ranking-section">
+                    <h2>TOP 3 STARS</h2>
+                    <div class="podium" id="podium"></div>
+                    <h2>RANKING BOARD</h2>
+                    <div class="panel">
+                        <div class="bar">통합 연습생 랭킹 <span>DAILY 09:00 KST</span></div>
+                        <div id="rankList" class="rank-list"></div>
+                        <div class="rank-caption" id="rankDate"></div>
+                        <div class="rank-caption">11~48위 비공개 · 교직원 제외</div>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="bar">VIEWERSHIP TOP 3</div>
+                    <div class="body">
+                        <div id="viewership" class="viewership-list"></div>
+                        <p class="rank-caption" style="padding:8px 0 0;margin:0">오늘의 방송 시청률 · 매일 09:00 KST 갱신</p>
+                    </div>
+                </div>
+            </div>
+            <div id="noticePane">
+                <h2>DISCIPLINARY NOTICE</h2>
+                <div class="panel">
+                    <div class="bar">제적 및 처분 공고 <span>OFFICIAL RECORD</span></div>
+                    <div class="body">
+                        <p>학칙 위반에 따른 공식 처분 명단</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>성명</th>
+                                    <th>진영</th>
+                                    <th>사유</th>
+                                    <th>처분</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>에드릭 베인</td>
+                                    <td>HERO</td>
+                                    <td>민간인 가해</td>
+                                    <td>수감</td>
+                                </tr>
+                                <tr>
+                                    <td>녹스</td>
+                                    <td>VILLAIN</td>
+                                    <td>민간 시설 파괴</td>
+                                    <td>수감</td>
+                                </tr>
+                                <tr>
+                                    <td>세실 로웬</td>
+                                    <td>HERO</td>
+                                    <td>민간인 상해</td>
+                                    <td>영구제적</td>
+                                </tr>
+                                <tr>
+                                    <td>이반 소콜로프</td>
+                                    <td>VILLAIN</td>
+                                    <td>민간인 상해</td>
+                                    <td>영구제적</td>
+                                </tr>
+                                <tr>
+                                    <td>하야세 렌</td>
+                                    <td>VILLAIN</td>
+                                    <td>민간 시설 파괴</td>
+                                    <td>수감</td>
+                                </tr>
+                                <tr>
+                                    <td>마테오 로시</td>
+                                    <td>VILLAIN</td>
+                                    <td>구역 외 민간인 가해</td>
+                                    <td>수감</td>
+                                </tr>
+                                <tr>
+                                    <td>아미라 하산</td>
+                                    <td>VILLAIN</td>
+                                    <td>민간 재산 파괴</td>
+                                    <td>수감</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="stars" hidden>
+            <div class="eyebrow">𑣲⋆ MEET YOUR FAVORITE</div>
+            <h2>STAR LIST</h2>
+            <div class="filter"><button class="active" data-filter="ALL">ALL</button><button
+                    data-filter="HERO">HERO</button><button data-filter="VILLAIN">VILLAIN</button></div>
+            <div class="cards" id="rookies"></div>
+            <h2>THE FACULTY</h2>
+            <p>대표 교직원</p>
+            <div class="cards" id="faculty"></div>
+        </section>
+        <section id="live" hidden>
+            <div class="eyebrow">LUMINA BROADCAST NETWORK</div>
+            <h2>LIVE STAGE</h2>
+            <div class="panel">
+                <aside class="broadcast-notice"><b>방송 운영 공지 · LUMINA MEDIA</b>
+                    <p>공식 온라인 페이지에서는 방송검열을 피하기 위해 멘토의 토크 라이브만 송출합니다.</p>
+                    <p>공식 토크 라이브 운영 시간: 매일 20:00 ~ 익일 02:00 (KST)</p>
+                    <p>야간 공공장소는 CCTV·드론으로 자동 실중계됩니다. 개인 방송은 /라이브로 시작하고 /종료로 종료하며 NIGHT 전환 시 자동 종료됩니다. 사적 공간과 보안 구역은 비송출입니다. 순위는 전투·임무·화제성·지지도·누적 성과를 종합 평가하며 후원액이나 선행만으로 결정되지 않습니다.</p>
+                </aside>
+                <div class="schedule" id="schedule"></div>
+                <div class="bar" id="livebar">BROADCAST <span>●</span></div>
+                <div class="screen" id="screen"></div>
+                <div class="bar">LIVE CHAT</div>
+                <div class="chat-guide-wrap"><button type="button" class="chat-guide-card" aria-haspopup="dialog"
+                        onclick="document.getElementById('chatGuide').showModal()"><svg class="guide-symbol" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10.5"/><path d="M12 6.5v7"/><circle cx="12" cy="17" r="0.9" fill="currentColor" stroke="none"/></svg><span class="guide-copy"><strong>채팅 이용 가이드</strong><small>이용 방법 및
+                                히든 키워드</small></span><strong class="guide-required">확인 필수</strong><span
+                            aria-hidden="true">›</span></button></div>
+                <div class="chat" id="chat" aria-live="off"></div>
+                <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="150"
+                        placeholder="익명으로 메시지를 남겨보세요" aria-label="채팅 메시지" required><button class="cta">전송</button><button type="button" id="liveDonate" class="cta live-donate" disabled>♡ 후원</button>
+                </form>
+                <small class="chat-note">방송 채팅 · 메시지는 현재 브라우저에서만 표시됩니다.</small>
+            </div>
+        </section>
+        <section id="mall" hidden>
+            <div class="eyebrow">OFFICIAL MERCH & EQUIPMENT</div>
+            <h2>ONLINE MALL</h2>
+            <aside class="broadcast-notice"><b>공식 유통 안내 · LUMINA SECURITY</b>
+                <p>다크몰 이용을 강력히 지양합니다. 비공식 유통 장비 및 물품의 안전은 보장되지 않습니다. 공식 인증 상품을 이용해 주십시오.</p>
+            </aside>
+
+            <div class="mall-grid">
+                <article class="card">
+                    <div class="mall-art"><span aria-hidden="true">✦</span><img src="./images/mall-star-light.webp" alt="공식 응원봉" loading="lazy" onerror="this.hidden=true"></div>
+                    <div class="body"><small>STAR LIGHT</small>
+                        <h3>공식 응원봉</h3>
+                        <p>응원봉으로 라이브 재미 Up!</p><b>1,200 P</b><button class="support" type="button" onclick="mallPick(0)">장바구니 넣기</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="mall-art"><span aria-hidden="true">♡</span><img src="./images/mall-rookie-card.webp" alt="연습생 포토카드" loading="lazy" onerror="this.hidden=true"></div>
+                    <div class="body"><small>ROOKIE CARD</small>
+                        <h3>연습생 포토카드</h3>
+                        <p>2056 시즌 공식 컬렉션.</p><b>300 P</b><button class="support" type="button" onclick="mallPick(1)">장바구니 넣기</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="mall-art"><span aria-hidden="true">◇</span><img src="./images/mall-lumina-kit.webp" alt="훈련용 보호 장비" loading="lazy" onerror="this.hidden=true"></div>
+                    <div class="body"><small>LUMINA KIT</small>
+                        <h3>훈련용 보호 장비</h3>
+                        <p>공식 인증 훈련 장비.</p><b>2,500 P</b><button class="support" type="button" onclick="mallPick(2)">장바구니 넣기</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="mall-art"><span aria-hidden="true">☆</span><img src="./images/mall-signature.webp" alt="교직원 사인 카드" loading="lazy" onerror="this.hidden=true"></div>
+                    <div class="body"><small>SIGNATURE</small>
+                        <h3>교직원 사인 카드</h3>
+                        <p>멘토와 교관의 기념 카드.</p><b>800 P</b><button class="support" type="button" onclick="mallPick(3)">장바구니 넣기</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="mall-art"><span aria-hidden="true">⊹</span><img src="./images/mall-eclipse-badge.webp" alt="시즌 배지" loading="lazy" onerror="this.hidden=true"></div>
+                    <div class="body"><small>ECLIPSE BADGE</small>
+                        <h3>시즌 배지</h3>
+                        <p>히어로·빌런 공식 기념품.</p><b>500 P</b><button class="support" type="button" onclick="mallPick(4)">장바구니 넣기</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <div class="mall-art"><span aria-hidden="true">▱</span><img src="./images/mall-tower-pass.webp" alt="타워 기념 패스" loading="lazy" onerror="this.hidden=true"></div>
+                    <div class="body"><small>TOWER PASS</small>
+                        <h3>타워 기념 패스</h3>
+                        <p>소장용 팬미팅 기념 패스.</p><b>1,500 P</b><button class="support" type="button" onclick="mallPick(5)">장바구니 넣기</button>
+                    </div>
+                </article>
+            </div>
+            <p class="chat-note"></p>
+        </section>
+    </main>
+    <footer class="site-footer">© 2056 LUMINA · ECLIPSE STAGE / FICTIONAL FAN SITE</footer>
+    <div class="audio"><button id="music" aria-label="BGM 재생">♫</button><span id="musiclabel">BGM OFF</span><span style="font-size:12px;font-weight:600">Ether Drive</span><input id="volume" type="range" min="0" max="100" value="65" aria-label="볼륨"><audio id="bgm" src="./music/Ether%20Drive.mp3" loop preload="none"></audio></div>
+    <dialog id="chatGuide" aria-labelledby="chatGuideTitle">
+        <div class="bar"><span id="chatGuideTitle">LIVE CHAT GUIDE</span><button type="button" aria-label="닫기"
+                onclick="this.closest('dialog').close()">×</button></div>
+        <div class="body"><strong>루미나 공식 라이브 채팅 이용 안내</strong>
+            <p>라이브 방송에 참여하여 다른 시청자들과 이야기를 나누어 보세요.</p>
+            <h3>01. 캐릭터 관련 대화</h3>
+            <p>캐릭터 이름 또는 별칭과 관심 있는 주제를 함께 입력해 주세요. 입력 순서는 상관없습니다.</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>대화 주제</th>
+                        <th>입력 예시</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>외모</td>
+                        <td>이든 잘생겼다</td>
+                    </tr>
+                    <tr>
+                        <td>이능력</td>
+                        <td>볼코프 능력</td>
+                    </tr>
+                    <tr>
+                        <td>애정 표현</td>
+                        <td>솔레이유 내꺼</td>
+                    </tr>
+                    <tr>
+                        <td>연애</td>
+                        <td>카게랑 결혼하고 싶어</td>
+                    </tr>
+                    <tr>
+                        <td>후원</td>
+                        <td>하르켄 후원</td>
+                    </tr>
+                    <tr>
+                        <td>방송</td>
+                        <td>모르페우스 방송</td>
+                    </tr>
+                    <tr>
+                        <td>순위</td>
+                        <td>릴리트 순위</td>
+                    </tr>
+                </tbody>
+            </table>
+            <h3>02. 세계관 관련 대화</h3>
+            <p>일부 주제는 캐릭터 이름 없이도 대화할 수 있습니다.</p>
+            <p>입력 예시: 기숙사, 훈련장, 야간 임무, 데뷔, 히어로, 공식 상점, 방송 시간</p>
+            <h3>03. HIDDEN INTERACTION</h3>
+            <p>공식적으로 알려지지 않은 이야기도 존재합니다. 캐릭터 이름과 취향, 습관, 과거에 관한 키워드를 조합하여 숨겨진 반응을 발견해 보세요.</p>
+            <div class="hidden-hints"><b>HINT · 히든 키워드</b>
+                <p>아래 키워드를 채팅창에 입력해 보세요. 어떤 일이 일어날지는 비밀입니다!</p>
+                <div class="hint-chips"><span>다크몰</span><span>암시장</span><span>지하 5층</span><span>베일</span><span>랭킹
+                        조작</span><span>스폰서 비리</span><span>하르켄 해킹</span><span>루미나의 비밀</span><span>모르페우스의 과거</span><span>야식</span><span>가계부</span><span>마카롱</span><span>인디밴드</span><span>유진제약</span><span>칼피</span><span>에너지드링크</span><span>전자기기</span><span>펜싱</span><span>아이스크림</span></div>
+            </div>
+            <p class="guide-note">※ 키워드 기반 가상 채팅입니다. 모든 문장에 반응하지는 않으며, 같은 메시지에도 서로 다른 반응이 나타날 수 있습니다.</p><button
+                type="button" class="cta guide-close" onclick="this.closest('dialog').close()">닫기</button>
+        </div>
+    </dialog>
+
+<dialog id="thanks" aria-labelledby="thanks-title">
+        <div class="bar">SPECIAL MESSAGE <button onclick="document.getElementById('thanks').close()"
+                aria-label="닫기">×</button></div>
+        <div class="body">
+            <div id="thanksPortraitFrame"><img id="thanksPortrait" hidden alt="" /></div>
+            <div class="thanks-heart" style="font-size:55px;color:#ff5adc">♡</div>
+            <h2 id="thanks-title" style="margin:0;color:#0084e9">THANK YOU!</h2>
+            <p id="message"></p>
+            <p id="sender"></p>
+            <p id="review" class="review" hidden></p><button class="cta"
+                onclick="document.getElementById('thanks').close()">닫기</button>
+        </div>
+    </dialog>
+    <script>
+        const data = [['솔레이유', 'SOLEIL', 27, '남성', 'HERO', '광휘(빛·고열 조작, 섬광)', '당신의 내일을 비추는 빛', 'MENTOR', '저를 응원해 주시는군요. 감사합니다.'], ['볼코프', 'VOLKOV', 31, '남성', 'HERO', '중력 제어(증폭·무중력화)', '흔들리지 않는 기준', 'INSTRUCTOR', '후원 확인했다. 무리해서 쓰지는 마라.'], ['모르페우스', 'MORPHEUS', 34, '남성', 'VILLAIN', '세포 활성·신경 독소(치유·환각·마비)', '독으로 독을 해치다', 'MEDIC', '후후. 제게 관심이 많으신 모양이네요.'], ['릴리트', 'LILITH', 23, '여성', 'VILLAIN', '매혹·환각', '가장 아름다운 죄악', 1, '쪽! 나한테 반했어?'], ['아우룸', 'AURUM', 29, '남성', 'HERO', '물질 변환(접촉한 무기물)', '정의에도 품격이 필요하다', 2, '좋습니다. 기꺼이 받지요.'], ['이든', 'EDEN', 21, '남성', 'HERO', '음파 공격(메가폰)', '승리를 들려줄게', 3, '와, 나 진짜 좋아하나 보다!'], ['타이민', 'TAIMIN', 27, '여성', 'HERO', '냉기 조작(빙결 무기·온도 급강하)', '차갑고도 눈부시게', 4, '고마워. 응원해 준 만큼 열심히 할게.'], ['카게', 'KAGE', 25, '남성', 'VILLAIN', '그림자 잠행(그림자 이동·암흑 무기)', '빛이 닿지 않는 곳에서', 7, '이런 데 돈 쓰지 마. …고맙다.'], ['자히르', 'ZAHIR', 26, '남성', 'VILLAIN', '신체 강화/초감각', '본능보다 강한 약속', 14, '…나를? 고맙다. 기억해 두겠다.'], ['하르켄', 'HARKEN', 26, '남성', 'VILLAIN', '전자기 간섭', '시스템의 유일한 오류는 나다', 19, '이걸 누르네. 취향 참 독특해.']]; let counts = {}; try {counts = JSON.parse(localStorage.getItem('lumina-support') || '{}')} catch { }  let filter = 'ALL'; function render() {for (const [id, arr] of [['faculty', data.slice(0, 3).filter(c => filter === 'ALL' || c[4] === filter)], ['rookies', [9, 7, 5, 6, 4, 8, 3].map(i => data[i]).filter(c => filter === 'ALL' || c[4] === filter)]]) document.getElementById(id).innerHTML = arr.map(c => {let i = data.indexOf(c), color = c[4] === 'HERO' ? '#0084e9' : '#ff5adc'; return `<article class="card"><div class="bar" style="color:${color}">${c[4]} <span>${typeof c[7] === 'number' ? (c[7] <= 10 ? 'RANK ' + String(c[7]).padStart(2, '0') : 'RANK 비공개') : c[7]}</span></div><div class="portrait"><img src="images/${c[1].toLowerCase()}.webp" alt="${c[0]}" onerror="this.hidden=true"><svg viewBox="0 0 200 220" aria-label="임시 프로필"><circle cx="100" cy="85" r="44" fill="${color}" opacity=".35"/><path d="M30 220Q30 137 100 137Q170 137 170 220" fill="${color}" opacity=".35"/><text x="100" y="100" text-anchor="middle" font-size="36" fill="#173759">${c[1][0]}</text></svg><span>IMAGE PLACEHOLDER</span></div><div class="body"><small>${c[1]}</small><h3>${c[0]}</h3><div class="bio">${c[2]}세 / ${c[3]}</div><div class="ability">${c[5]}</div><p class="quote" style="--accent:${c[4] === 'HERO' ? '#0068b8' : '#a92a87'}">“${c[6]}”</p>${i === 2 ? '<small>특별 사면 협정: 성실한 의무관 근무를 조건으로 사면.</small>' : ''}<div>♡ 누적 후원 <b>${((10 - i) * 12400 + (counts[i] || 0)).toLocaleString()} P</b></div><button class="support" onclick="support(${i})">♡ 후원하기 +100P</button></div></article>`}).join('')}; const extraMessages = [["응원해 주셔서 감사합니다.", "당신의 하루에도 빛이 함께하기를.", "덕분에 힘이 나네요. 오늘은 더 활기차게 가보겠습니다.", "따뜻한 마음, 잘 받았습니다."], ["굳이 이런 후원을? 나말고 네가 써라.", "네 생활부터 챙겨라.", "…앞으론 과자나 사먹어라.", "지갑이 얇아진 것 같은데, 무리하지 마라."], ["으음- 기분 좋은 처방이군요.", "귀여운 마음이네요.", "덕분에 잠이 달아났습니다.", "보답으로 꿈속에 찾아가 드릴게요?"], ["꺄! 센스 있는데? 고마워♥", "오늘도 예뻐해 줘서 고마워! U.U", "하트 하나 받아 갈래? ('v')♥)", "내 팬들이 역시 최고야! 반박시 내 말이 맞음!"], ["안목이 훌륭하시군요. 성공하실 겁니다.", "이런 푼돈을... 감사합니다.", "그 마음, 소중히 받겠습니다.", "그대의 응원에 걸맞게 행동하지요."], ["와! 고마워! 노래 불러줄까?", "진짜 힘난다 ㅜㅜ 팬서비스 1회권 증정!", "나 응원해 주는 거 맞지? 히.", "다음 방송도 꼭 봐 줘, 약속!"], ["...응원 고마워.", "덕분에 힘이 나네.", "기대에 부응할게.", "너도 오늘 히... 힘내!"], ["…고맙다. 뭐.", "별걸 다 하네.", "너 돈 없잖아. 무리하지 마.", "기억해 둘게. 경고 아니고 감사야."], ["카게를 누르려다가 잘못 누른 거 아닌가.", "네 마음을... 기억하겠다.", "…기쁘다.", "(얼굴이 붉어집니다.)"], ["후원 확인. 이상 없음.", "뭐, 고맙긴 하네.", "네 별난 취향이 내게 돈을 벌어다 준다면야….", "이런 데 포인트를 쓰다니. 부자야?"]]; function support(i) {if (document.getElementById("thanks").open) return; document.getElementById("review").hidden = true; counts[i] = (counts[i] || 0) + 100; try {localStorage.setItem('lumina-support', JSON.stringify(counts))} catch { } render(); document.getElementById('message').textContent = [data[i][8], ...extraMessages[i]][Math.floor(Math.random() * 5)]; document.getElementById('sender').textContent = 'FROM. ' + data[i][1]; const portrait = document.getElementById('thanksPortrait'); portrait.alt = data[i][0] + ' 전체 일러스트'; portrait.hidden = false; portrait.src = 'images/' + data[i][1].toLowerCase() + '.webp'; portrait.onerror = () => { portrait.hidden = true; };  document.getElementById('thanks').showModal()} function go(p) {document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== p); document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.page === p)); document.querySelector('header').classList.toggle('hidden', p === 'landing'); document.querySelector('.audio').classList.toggle('hidden', p === 'landing'); document.body.classList.toggle('landing-mode', p === 'landing'); if (p === 'landing') document.getElementById('bgm').pause(); location.hash = p; window.scrollTo(0, 0)} document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.page)); document.querySelectorAll('[data-filter]').forEach(b => b.onclick = () => {filter = b.dataset.filter; document.querySelectorAll('[data-filter]').forEach(x => x.classList.toggle('active', x === b)); render()}); render(); go(['landing', 'home', 'stars', 'leaderboard', 'live', 'mall'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'landing'); window.addEventListener('hashchange', () => {let p = location.hash.slice(1); if (['landing', 'home', 'stars', 'leaderboard', 'live', 'mall'].includes(p) && document.getElementById(p).hidden) go(p)}); let night = false, last = null, host;
+        const hosts = {SOLEIL: {name: '솔레이유', title: '심야 상담소', fans: ['햇살단', '솔라빔', '태양광발전소'], topics: ['멘토님 오늘도 최고!', '솔레이유 사랑해요', '목소리 너무 좋다', '오늘 훈련 어땠어요?', '미소 박제 급함', '멘토님 건강 챙기세요ㅠㅠ', '오늘도 목소리로 힐링', '상담 신청 어디서 해요?', '눈 진짜 예쁘다', '오늘도 따뜻한 방송 감사합니다', '멘토님 쉬는 날은 있나요', '라면 또 드셨어요?']}, MORPHEUS: {name: '모르페우스', title: '심야 의무실(화학 강의)', fans: ['꿈수집가', '의무실단골', '모르페우스의환자'], topics: ['의무관님 오늘도 안 주무세요?', '목소리 듣다가 잠들겠네', '쌤 독약 얘기만 나오면 신나네...', '커피 그만 드세요ㅋㅋ', '의무실 예약 가능한가요', '교수님이라고 불러야 할듯;;', '웃는 거 좋다', '오늘은 불면증 상담인가요', '약(인 척하는 독) 이야기 더 해주세요', '꿈에 나와 주세요 농담아님', '의무관님 주무시긴 하세요?', '오늘 방송 분위기 묘하다']}, VOLKOV: {name: '볼코프', title: '전술 교육을 빙자한 수다 타임', fans: ['중력단', '교관님충성', '전술훈련수호대'], topics: ['교관님 충성!', '오늘 목소리 실화인가요', '수다 타임 너무 좋다', '교관님 화나신다. 자세 교정 부탁드립니다', '잘생겼다...', '교관님 표정 좀 풀어주세요ㅋㅋ', '교관님 오늘도 훈련하셨나요', '오늘도 정자세로 시청 중', '훈련생들 살아있나요', '목소리만으로 기강 잡힘', '휴식도 훈련인가요', '숨쉬기 운동도 운동 맞죠?']}};
+        const week = ['VOLKOV', 'SOLEIL', 'MORPHEUS', 'VOLKOV', 'SOLEIL', 'VOLKOV', 'MORPHEUS'];
+        function clock() {const parts = new Intl.DateTimeFormat('en-US', {timeZone: 'Asia/Seoul', weekday: 'short', hour: '2-digit', hourCycle: 'h23'}).formatToParts(new Date()); let h = Number(parts.find(p => p.type === 'hour').value), d = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.find(p => p.type === 'weekday').value); night = h >= 20 || h < 2; let day = h < 2 ? (d + 6) % 7 : d; let key = week[day]; host = hosts[key]; let banner = document.getElementById('banner'); banner.textContent = '● LIVE NOW — ' + host.name + '의 방송 진행 중! →'; banner.classList.toggle('hidden', !night || !document.getElementById('landing').hidden); document.querySelectorAll('.live-state').forEach(e => {e.textContent = night ? '● LIVE 송출 중' : '○ 라이브 대기 중'; e.classList.toggle('on-air', night)}); let state = key + night; if (last === state) return; last = state; document.getElementById('screen').innerHTML = night ? `<div class="broadcast-video"><video autoplay loop muted playsinline preload="metadata" aria-label="${host.name} 방송 영상" src="videos/${key.toLowerCase()}.mp4" onerror="this.hidden=true;this.nextElementSibling.hidden=false"></video><div class="video-fallback" hidden>영상 준비 중</div><div class="lfx" aria-hidden="true"><i class="lfx-corner"></i><i class="lfx-corner"></i><i class="lfx-corner"></i><i class="lfx-corner"></i><span class="lfx-brand">LUMINA LIVE</span><span class="lfx-rec"><i></i>REC</span><span class="lfx-meta"></span><div class="lfx-chat"></div></div></div><p>${host.name}의 ${host.title}</p>` : `<h2>STANDBY</h2><p>오늘의 진행자: ${host.name} · 20:00 KST</p>`; document.getElementById('schedule').innerHTML = ['월', '화', '수', '목', '금', '토', '일'].map((x, i) => `<div class="${(i + 1) % 7 === day ? 'today' : ''}"><b>${x}</b><span>${hosts[week[(i + 1) % 7]].name}</span></div>`).join(''); document.getElementById('chat').innerHTML = ''; for (let i = 0; i < 5; i++)chat()}
+        const autoExtra = [["햇살단회장", "편의점 라면으로 끼니 때운다는 얘기 있더라. 밥 좀 챙겨 드셨으면."], ["햇살단회장", "멘토님은 쉬는 날에도 일하시는 것 같아서 걱정됨."], ["햇살단회장", "빛과 열을 다루는 멘토님이야. 섬광도 가능해."], ["햇살단회장", "멘토 상담 방송에서 질문해 봐!"], ["햇살단회장", "솔레이유 오늘 프로필 다시 보고 왔음"], ["햇살단회장", "솔레이유 팬들 출석 체크!"], ["햇살단회장", "솔레이유 다음 방송 기다리는 중"], ["햇살단회장", "솔레이유 응원하는 사람 또 있나요?"], ["햇살단회장", "솔레이유 팬카드 갖고 싶다"], ["햇살단회장", "솔레이유 오늘도 응원한다"], ["햇살단회장", "솔레이유 관련 공개 영상 다시 보는 중"], ["햇살단회장", "솔레이유 팬덤 이름 뭐로 정할까?"], ["햇살단회장", "솔레이유 무대 기대 중"], ["햇살단회장", "솔레이유 응원봉 나오면 사고 싶다"], ["전술훈련수호대", "교관님 개인 취향은 아직 공식적으로 공개된 정보가 많지 않아."], ["전술훈련수호대", "중력을 증폭하거나 없애는 능력이야."], ["전술훈련수호대", "훈련 강도가 높기로 유명하더라."], ["전술훈련수호대", "오른손에 흉터가 있던데 자세한 사연은 모르겠음."], ["전술훈련수호대", "볼코프 오늘 프로필 다시 보고 왔음"], ["전술훈련수호대", "볼코프 팬들 출석 체크!"], ["전술훈련수호대", "볼코프 다음 방송 기다리는 중"], ["전술훈련수호대", "볼코프 응원하는 사람 또 있나요?"], ["전술훈련수호대", "볼코프 팬카드 갖고 싶다"], ["전술훈련수호대", "볼코프 오늘도 응원한다"], ["전술훈련수호대", "볼코프 관련 공개 영상 다시 보는 중"], ["전술훈련수호대", "볼코프 팬덤 이름 뭐로 정할까?"], ["전술훈련수호대", "볼코프 인터뷰 기대 중"], ["전술훈련수호대", "볼코프 응원봉 나오면 사고 싶다"], ["의무실단골", "의무관님부터 주무셔야 하는 거 아닌가ㅋㅋ"], ["의무실단골", "신경독과 세포 활성화 능력이라 치료도 가능해."], ["의무실단골", "의무실은 16~25층 구역에 있어."], ["의무실단골", "오늘도 카페인으로 버티시는 듯."], ["의무실단골", "모르페우스 오늘 프로필 다시 보고 왔음"], ["의무실단골", "모르페우스 팬들 출석 체크!"], ["의무실단골", "모르페우스 다음 방송 기다리는 중"], ["의무실단골", "모르페우스 응원하는 사람 또 있나요?"], ["의무실단골", "모르페우스 팬카드 갖고 싶다"], ["의무실단골", "모르페우스 오늘도 응원한다"], ["의무실단골", "모르페우스 관련 공개 영상 다시 보는 중"], ["의무실단골", "모르페우스 팬덤 이름 뭐로 정할까?"], ["의무실단골", "모르페우스 방송 기대 중"], ["의무실단골", "모르페우스 응원봉 나오면 사고 싶다"], ["여왕님만세", "매혹과 환각이 능력이야. 진짜 사랑을 만드는 건 아니래."], ["여왕님만세", "팬덤 규모가 엄청 크지."], ["여왕님만세", "매혹과 환각을 다루는 능력이야."], ["여왕님만세", "릴리트 오늘 프로필 다시 보고 왔음"], ["여왕님만세", "릴리트 팬들 출석 체크!"], ["여왕님만세", "릴리트 다음 방송 기다리는 중"], ["여왕님만세", "릴리트 응원하는 사람 또 있나요?"], ["여왕님만세", "릴리트 팬카드 갖고 싶다"], ["여왕님만세", "릴리트 오늘도 응원한다"], ["여왕님만세", "릴리트 관련 공개 영상 다시 보는 중"], ["여왕님만세", "릴리트 팬덤 이름 뭐로 정할까?"], ["여왕님만세", "릴리트 무대 기대 중"], ["여왕님만세", "릴리트 응원봉 나오면 사고 싶다"], ["재벌집막내팬", "재벌가 출신이라 후원금보다 재산이 많을 듯ㅋㅋ"], ["재벌집막내팬", "비생물 물질을 금이나 강철 등으로 변환해."], ["재벌집막내팬", "정장 입고 전투하는 거 진짜 인상적임."], ["재벌집막내팬", "아우룸 오늘 프로필 다시 보고 왔음"], ["재벌집막내팬", "아우룸 팬들 출석 체크!"], ["재벌집막내팬", "아우룸 다음 방송 기다리는 중"], ["재벌집막내팬", "아우룸 응원하는 사람 또 있나요?"], ["재벌집막내팬", "아우룸 팬카드 갖고 싶다"], ["재벌집막내팬", "아우룸 오늘도 응원한다"], ["재벌집막내팬", "아우룸 관련 공개 영상 다시 보는 중"], ["재벌집막내팬", "아우룸 팬덤 이름 뭐로 정할까?"], ["재벌집막내팬", "아우룸 꺄아아악"], ["재벌집막내팬", "아우룸 응원봉 나오면 사고 싶다"], ["이든산책단", "메가폰을 이용해 음파 공격을 하는 능력이야."], ["이든산책단", "이든 팬들 또 강아지 취급하네ㅋㅋ"], ["이든산책단", "웃을 때 보조개 진짜 귀여움."], ["이든산책단", "이든 오늘 프로필 다시 보고 왔음"], ["이든산책단", "이든 팬들 출석 체크!"], ["이든산책단", "이든 다음 방송 기다리는 중"], ["이든산책단", "이든 응원하는 사람 또 있나요?"], ["이든산책단", "이든 팬카드 갖고 싶다"], ["이든산책단", "이든 오늘도 응원한다"], ["이든산책단", "이든 관련 공개 영상 다시 보는 중"], ["이든산책단", "이든 팬덤 이름 뭐로 정할까?"], ["이든산책단", "이든 노래 또 해주면 좋겠다 ㅜㅜ"], ["이든산책단", "이든 응원봉 나오면 사고 싶다"], ["타이민언니", "빙결 능력으로 얼음 무기도 만들 수 있어."], ["타이민언니", "언니 팬 여기 또 한 명 추가요."], ["타이민언니", "길 찾기는 좀 약하다는 소문이 있던데ㅋㅋ"], ["타이민언니", "타이민 오늘 프로필 다시 보고 왔음"], ["타이민언니", "타이민 팬들 출석 체크!"], ["타이민언니", "타이민 다음 방송 기다리는 중"], ["타이민언니", "타이민 응원하는 사람 또 있나요?"], ["타이민언니", "타이민 팬카드 갖고 싶다"], ["타이민언니", "타이민 오늘도 응원한다"], ["타이민언니", "타이민 관련 공개 영상 다시 보는 중"], ["타이민언니", "타이민 팬덤 이름 뭐로 정할까?"], ["타이민언니", "타이민 펜싱 또 하려나?"], ["타이민언니", "타이민 응원봉 나오면 사고 싶다"], ["카게밥먹어", "그림자를 이용해 이동하고 무기도 만들 수 있어."], ["카게밥먹어", "생활력이 좋다는 얘기 있더라."], ["카게밥먹어", "구석에서 자는 모습 목격담이 많음."], ["카게밥먹어", "카게 오늘 프로필 다시 보고 왔음"], ["카게밥먹어", "카게 팬들 출석 체크!"], ["카게밥먹어", "카게 다음 방송 기다리는 중"], ["카게밥먹어", "카게 응원하는 사람 또 있나요?"], ["카게밥먹어", "카게 팬카드 갖고 싶다"], ["카게밥먹어", "카게 오늘도 응원한다"], ["카게밥먹어", "카게 관련 공개 영상 다시 보는 중"], ["카게밥먹어", "카게 팬덤 이름 뭐로 정할까?"], ["카게밥먹어", "카게 네일 숍 차리면 나 맨날감"], ["카게밥먹어", "카게 응원봉 나오면 사고 싶다"], ["자히르발자국", "신체 강화와 초감각이 능력이야."], ["자히르발자국", "칼피라는 노란 도마뱀 소환수와 함께 다녀."], ["자히르발자국", "호박색 세로동공이 인상적이더라."], ["자히르발자국", "자히르 오늘 프로필 다시 보고 왔음"], ["자히르발자국", "자히르 팬들 출석 체크!"], ["자히르발자국", "자히르 다음 방송 기다리는 중"], ["자히르발자국", "자히르 응원하는 사람 또 있나요?"], ["자히르발자국", "자히르 팬카드 갖고 싶다"], ["자히르발자국", "자히르 오늘도 응원한다"], ["자히르발자국", "자히르 관련 공개 영상 다시 보는 중"], ["자히르발자국", "자히르 팬덤 이름 뭐로 정할까?"], ["자히르발자국", "자히르 칼피 브이로그 내놔~"], ["자히르발자국", "자히르 응원봉 나오면 사고 싶다"], ["하르켄의헤드셋", "전자기 간섭 능력이야."], ["하르켄의헤드셋", "헤드셋이 거의 트레이드마크지."], ["하르켄의헤드셋", "보안 관련 질문은 운영진이 예민하게 보더라."], ["하르켄의헤드셋", "하르켄 오늘 프로필 다시 보고 왔음"], ["하르켄의헤드셋", "하르켄 팬들 출석 체크!"], ["하르켄의헤드셋", "하르켄 다음 방송 기다리는 중"], ["하르켄의헤드셋", "하르켄 응원하는 사람 또 있나요?"], ["하르켄의헤드셋", "하르켄 팬카드 갖고 싶다"], ["하르켄의헤드셋", "하르켄 오늘도 응원한다"], ["하르켄의헤드셋", "하르켄 관련 공개 영상 다시 보는 중"], ["하르켄의헤드셋", "하르켄 팬덤 이름 뭐로 정할까?"], ["하르켄의헤드셋", "하르켄 플리 공유좀 ㅜ"], ["하르켄의헤드셋", "하르켄 응원봉 나오면 사고 싶다"]]; function pick(a) {return a[Math.floor(Math.random() * a.length)]} function chat(customName, customText) {if (!customName && Math.random() < .35) {let a = pick(autoExtra); customName = a[0]; customText = a[1]} let pool = night ? [...host.topics, '오늘도 출석 완료', '다들 저녁 먹었어?', '채팅창 속도 뭐야ㅋㅋ', '신입 팬 인사드립니다', '다들 응원하고 가자'] : [host.name + '님 오늘 방송 기대돼요', '방송 언제 시작해요?', '8시까지 대기중', '다들 벌써 왔네', '대기방도 재밌네ㅋㅋ', '오늘 누가 임무 나가려나', '20시 알람 맞춰놨어', '신입생 프로필 보고 왔어요', '카게 오늘 방송 나오나', '릴리트 팬들 모여라', '저녁 먹고 다시 올게', '오늘 랭킹 봤어?', '대기하면서 최애 후원 중', '아우룸 광고 봤냐', '처음 왔는데 여기 맞죠', '방송 시작하면 알려줘']; let el = document.getElementById('chat'), p = document.createElement('p'), b = document.createElement('b'); b.textContent = customName || pick([...host.fans, '별의기록', 'GRAY_CITIZEN', '루미나고인물', '새벽별', '오늘도출석']); if (customName === '익명') p.className = 'user'; if (customName === 'LUMINA_MOD') p.className = 'system'; p.append(b, customText || pick(pool)); el.append(p); if (el.children.length > 35) el.firstChild.remove(); el.scrollTop = el.scrollHeight}
+        const people = [["솔레이유", "솔레|soleil|햇살", "햇살단회장", [["컵라면|라면", "편의점 라면으로 끼니 때운다는 얘기 있더라. 밥 좀 챙겨 드셨으면."], ["과로|피곤|휴식", "멘토님은 쉬는 날에도 일하시는 것 같아서 걱정됨."], ["빛|열|섬광", "빛과 열을 다루는 멘토님이야. 섬광도 가능해."], ["상담", "멘토 상담 방송에서 질문해 봐!"]]], ["볼코프", "볼코|volkov|교관", "전술훈련수호대", [["딸기|우유|마카롱", "교관님 개인 취향은 아직 공식적으로 공개된 정보가 많지 않아."], ["중력", "중력을 증폭하거나 없애는 능력이야."], ["훈련|전술", "훈련 강도가 높기로 유명하더라."], ["흉터", "오른손에 흉터가 있던데 자세한 사연은 모르겠음."]]], ["모르페우스", "모르페|morpheus|의무관", "의무실단골", [["잠|불면|수면", "의무관님부터 주무셔야 하는 거 아닌가ㅋㅋ"], ["독|약물|신경독", "신경독과 세포 활성화 능력이라 치료도 가능해."], ["주사|진찰|치료", "의무실은 16~25층 구역에 있어."], ["커피|에너지", "오늘도 카페인으로 버티시는 듯."]]], ["릴리트", "lilith|릴리", "여왕님만세", [["매혹|환각", "매혹과 환각이 능력이야. 진짜 사랑을 만드는 건 아니래."], ["인기|팬", "팬덤 규모가 엄청 크지."], ["환상|착각", "매혹과 환각을 다루는 능력이야."]]], ["아우룸", "aurum", "재벌집막내팬", [["돈|재산|재벌", "재벌가 출신이라 후원금보다 재산이 많을 듯ㅋㅋ"], ["금|물질", "비생물 물질을 금이나 강철 등으로 변환해."], ["정장|수트", "정장 입고 전투하는 거 진짜 인상적임."]]], ["이든", "eden", "이든산책단", [["음파|소리|메가폰|음파 공격", "메가폰을 이용해 음파 공격을 하는 능력이야."], ["강아지|댕댕", "이든 팬들 또 강아지 취급하네ㅋㅋ"], ["웃음|보조개", "웃을 때 보조개 진짜 귀여움."]]], ["타이민", "taimin|타이민", "타이민언니", [["얼음|빙결|추위", "빙결 능력으로 얼음 무기도 만들 수 있어."], ["언니|누나", "언니 팬 여기 또 한 명 추가요."], ["길치|길", "길 찾기는 좀 약하다는 소문이 있던데ㅋㅋ"]]], ["카게", "kage|카게단", "카게밥먹어", [["그림자|잠행", "그림자를 이용해 이동하고 무기도 만들 수 있어."], ["요리|밥|재봉", "생활력이 좋다는 얘기 있더라."], ["잠|수면", "구석에서 자는 모습 목격담이 많음."]]], ["자히르", "zahir", "자히르발자국", [["신체|강화|초감각|감각", "신체 강화와 초감각이 능력이야."], ["칼피|도마뱀|소환수", "칼피라는 노란 도마뱀 소환수와 함께 다녀."], ["눈|동공", "호박색 세로동공이 인상적이더라."]]], ["하르켄", "harken", "하르켄의헤드셋", [["전자기|전류", "전자기 간섭 능력이야."], ["헤드셋|피어싱", "헤드셋이 거의 트레이드마크지."], ["해킹|보안", "보안 관련 질문은 운영진이 예민하게 보더라."]]]], world = [["사면|면죄|전과", "최종 TOP 10에 오른 빌런은 수감 면제와 전과 말소가 확정돼. 히어로 전향이 필수인 건 아니고."], ["랭킹|순위|등수|몇위|몇 위", "48명 통합 랭킹이고 매일 오전 9시에 갱신돼. 공개는 TOP 10만."], ["기숙사|숙소|방 배정|1인실|2인실", "26~35층 고급 기숙사에서 1인실과 2인실을 선택할 수 있어."], ["의무실|병원", "16~25층에 의무실과 개인 대기실이 있어."], ["훈련장|아레나|강의실", "6~15층이 훈련 및 교육 구역이야."], ["팬미팅|프레스룸|대강당", "1~5층에 팬미팅 홀, 대강당, 프레스룸이 있어."], ["스폰서|vip|운영진실", "36~40층에 VIP 스폰서 라운지와 운영진실이 있어."], ["스카이 바|멘토실", "26~35층에 있어."], ["층|타워|건물|시설", "홈의 CAMPUS MAP에서 40층 타워 구조를 확인할 수 있어."], ["제적|처벌|징계|수감", "민간인 가해가 확인되면 진영과 순위에 관계없이 강력한 제재를 받아."], ["임무|미션|순찰|구조", "야간 임무는 양 진영에 제공돼. 참여는 자율이야."], ["전투|싸움|살인|불살", "야간 지정 구역에서 전투 가능하지만 불살과 민간인 보호 규칙은 지켜야 해."], ["낮|day|수업", "낮에는 교육과 훈련, 개인 방송이 가능해."], ["밤|night|야간|cctv", "야간 활동은 20시부터 다음날 8시까지, 공식 토크 방송은 새벽 2시까지야."], ["후원|포인트|응원하기", "스타 리스트에서 원하는 캐릭터에게 +100P 후원할 수 있어."], ["상점|굿즈|온라인 몰|온라인몰", "온라인 몰에서 공식 상품을 구경할 수 있어."], ["입학|연습생|루키", "루미나에는 히어로와 빌런 연습생 48명이 있어."], ["데뷔|top10|탑텐", "최종 10인에게 히어로는 스폰서십과 정식 데뷔, 빌런은 수감 면제와 전과 말소가 확정돼."], ["그레이시티|도시", "2056년 그레이시티 중앙에 루미나 타워가 있어."], ["이클립스|법안", "이클립스 법안에 따라 루미나가 설립됐어."], ["진영|히어로|빌런", "두 진영은 같은 통합 랭킹에서 경쟁해. 진영별 할당은 없어."], ["교직원|멘토|선생", "솔레이유, 볼코프, 모르페우스가 교직원이야."]], eggs = [["다크몰|암시장", "GRAY_404", "공식 몰만 이용하라는 이유가 있겠지.", "비공식 유통 관련 정보 공유는 삼가 주십시오."], ["지하 5층|지하5층|b5|베일", "GRAY_404", "그 구역 출입 기록은 공개 안 하는데.", "보안 구역 관련 비공개 정보의 유포를 금합니다."], ["랭킹 조작|순위 조작", "정의는살아있다", "증거도 없이 조작이라고 하면 안 되지.", "랭킹 관련 확인되지 않은 정보의 유포를 삼가 주십시오."], ["스폰서 비리|운영진 비리", "GRAY_404", "그 얘기는 여기서 하기 좀 그렇지 않냐.", "확인되지 않은 정보가 포함된 메시지를 검토 중입니다."], ["하르켄가 해킹|하르켄 해킹|방송 해킹", "하르켄의헤드셋", "우리 애가 왜 여기 해킹을 해ㅋㅋ", "일시적인 연결 오류가 복구되었습니다."], ["루미나의 비밀|루미나 비밀", "GRAY_404", "공개된 정보가 전부라고 생각함?", "보안 관련 추측성 게시물에 유의하십시오."], ["모르페우스의 과거|모르페우스 과거", "의무실단골", "어릴 때부터 유명했던 암살자라는 이야기가 있어. 특별 협정으로 의무관 근무 중이래.", "개인정보 관련 추측을 삼가 주십시오."]], goods = [["STAR LIGHT", "공식 응원봉", "응원봉으로 라이브 재미 Up!", 1200, ""], ["ROOKIE CARD", "연습생 포토카드", "2056 시즌 공식 컬렉션.", 300, "♡"], ["LUMINA KIT", "훈련용 보호 장비", "공식 인증 훈련 장비.", 2500, "◇"], ["SIGNATURE", "교직원 사인 카드", "멘토와 교관의 기념 카드.", 800, "☆"], ["ECLIPSE BADGE", "시즌 배지", "히어로·빌런 공식 기념품.", 500, "⊹"], ["TOWER PASS", "타워 기념 패스", "소장용 팬미팅 기념 패스.", 1500, "▱"]];
+        const reviews = [[["릴리트", "당연히 나도 응원해줄거지? ><"], ["카게", "손전등 대신 쓰기 좋네."], ["타이민", "반짝반짝..."]], [["이든", "아자, 내가 메인이다!"], ["자히르", "제것도 있습니까?"], ["아우룸", "이런걸 돈 주고 산단 말입니까?"]], [["타이민", "생각보다 튼튼해."], ["하르켄", "으, 디자인 구려."], ["카게", "청소할 때 써야지."]], [["이든", "교관님 싸인 받은 사람?"], ["자히르", "(가만히 보고만 있다.)"], ["하르켄", "이걸 뭐 어디다 써?"]], [["자히르", "…귀엽군요."], ["이든", "완전 귀엽지 않아?"], ["아우룸", "주머니에 달았습니다."]], [["하르켄", "진짜랑 헷갈리지 말라고."], ["아우룸", "실제와 꽤 비슷하군요."], ["카게", "뭐… 껌 뗄 때 써야겠다."]]];
+        function mallPick(i) {document.getElementById("thanksPortrait").hidden = true; let r = pick(reviews[i]); let el = document.getElementById("review"); el.hidden = false; el.textContent = "ROOKIE REVIEW\n" + r[0] + " | " + r[1]; let g = goods[i]; document.getElementById('message').textContent = g[1] + ' · ' + g[3].toLocaleString() + ' P — ' + g[2] + ''; document.getElementById('sender').textContent = 'LUMINA OFFICIAL MALL'; document.getElementById('thanks').showModal()}
+        let subject = null, subjectAt = 0; const has = (v, a) => a.split('|').some(x => v.includes(x.toLowerCase()));
+        const voices = ['루미나고인물', '새벽별', '지나가던시민', 'GRAY_CITIZEN', '오늘도출석', '별빛수집가', '정의는살아있다', '빌런인권위원회', '타워앞카페', '2056뉴비', '별의궤도', '야간순찰러', '랭킹관찰자', '팬미팅대기중', '그레이시티주민', '스폰서구경꾼', '별빛우체통', '밤샘시청자', '루키응원단', '모의전직관러', '루미나덕후', '별가루', '오늘의최애', '시민A', '무지개렌즈', '스테이지중독', '별빛기록관', '아레나관객', '도시의밤', '새벽두시', '출석체크', '팬카드수집가', '네온별', '푸른혜성', '핑크궤도', '관전모드', '루키직캠', '별빛라운지', '햇살한줌', '달빛정류장'];
+
+        const lore = {"솔레이유": [["야식|컵라면|라면|편의점", "야식 같이 먹어 줄 사람 있으면 좋아하실 듯.", "멘토님도 퇴근하고 따뜻한 밥 먹을 시간이 필요하지."], ["과로|피곤|휴식|퇴근|직장인", "가끔 표정 보면 그냥 우리 회사 선배 같음ㅋㅋ", "정의감만으로 매일 버티는 것도 쉬운 일이 아니지."], ["엘리트|과거|경력", "정석적인 엘리트 코스를 밟은 히어로래.", "규정 준수 하나는 정말 철저하시더라."]], "볼코프": [["딸기|우유|마카롱|디저트|귀여운 소품", "밤에 멘토실에 딸기우유랑 마카롱 들고 가는 거 봤다는 사람 있던데.", "교관님 취향이라고? 의외인데ㅋㅋ"], ["재앙|동료|트라우마|과거", "예전에 재앙 대응 중 동료를 잃었다는 이야기가 있어.", "그래서인지 어느 진영이든 살아남는 걸 중요하게 여기시는 듯."], ["훈련|전술|협력", "빌런이라고 훈련을 대충 시키는 법도 없더라.", "언젠가 두 진영이 같이 싸워야 할 때를 대비하시는 걸지도."]], "모르페우스": [["에너지|카페인|커피|광고", "에너지드링크 광고까지 찍으셨잖아ㅋㅋ", "의무관님이 제일 카페인에 진심임."], ["화학|독|강의", "화학 강의할 때 유독 신나 보이시더라.", "질문 열심히 하면 엄청 즐거워하심."], ["암살자|검거|특별 사면|과거", "어릴 때부터 유명했던 암살자라는 이야기가 있어.", "일반 데뷔 대신 특별 협정으로 의무관 근무 중이래."]], "릴리트": [["아이돌|가수|솔로|무대", "전직 아이돌이라 팬서비스가 그냥 본업 수준임.", "솔로 활동 때도 인기 엄청났지."], ["아이스크림|투표", "빌런의 악행: 팬한테 아이스크림 사달라고 하기ㅋㅋ", "투표 독려하는 건 진짜 프로야."], ["언니|애교|있는 그대로", "언니 같은 사람한테 유독 잘 따르는 것 같더라.", "무대 위 모습 말고 평소 모습도 좋아해 주고 싶음."], ["기획사|사장|배신|과거", "예전 기획사와 좋지 않게 결별했다는 이야기가 있어.", "그 일은 본인이 이야기하기 전까지 캐묻지 말자."]], "아우룸": [["유진제약|재벌|재산|돈|플렉스|flex", "유진제약 재벌 3세라는 이야기가 있던데.", "마음에 들면 가격표도 안 보고 사줄 것 같음ㅋㅋ"], ["기사도|낭만|취미|입학", "히어로 활동 자체가 취미라더라.", "의외로 기사도에 진심인 것 같아."]], "이든": [["밴드|보컬|노래|인디|가수|과거", "각성 전에는 인디밴드 보컬이었다더라!", "힘을 좋은 데 쓰고 싶어서 루미나에 왔대."], ["강아지|댕댕|멍멍", "강아지 닮았다고 하면 부끄러워하는 게 진짜 귀여움.", "이든산책단 오늘도 출석합니다ㅋㅋ"], ["팬서비스|팬사인", "팬서비스가 자연스러운 이유가 있었어.", "밴드 하던 시절부터 팬들 잘 챙겼다더라."]], "타이민": [["펜싱|선수|유망주|과거", "전직 펜싱 유망주였대.", "자세가 깔끔한 이유가 있었네."], ["동물|고양이|강아지|귀여운", "귀여운 동물 보면 표정 풀리는 거 너무 좋음.", "밤에 동물 영상 보는 게 취미라는 소문 있음."], ["매운|불닭|떡볶이|매운맛", "매운 음식 엄청 잘 먹는다는 목격담 있던데.", "얼음 능력자랑 매운맛 조합 뭐냐ㅋㅋ"]], "카게": [["요리|밥|청소|빨래|가사|재봉", "가사에 엄청 능숙하대.", "부탁하면 귀찮은 척하면서 결국 도와줄 타입 같음."], ["가계부|절약|생활비", "자기 전에 가계부 쓴다는 소문이 있더라.", "후원할 때마다 내 지갑부터 걱정하는 이유가 있었네."], ["암살자|생계|수감|과거", "돈 때문에 빌런 일을 했다는 이야기가 있어.", "자세한 사정은 본인만 알겠지."]], "자히르": [["칼피|도마뱀|소환수", "밤마다 칼피랑 놀아준대.", "칼피 예뻐해 주면 자히르도 엄청 좋아할 듯."], ["방송|문화|스마트폰", "방송 문화에는 아직 익숙하지 않은 것 같더라.", "채팅 용어 알려주고 싶음ㅋㅋ"], ["가문|가출|외부|과거|의뢰", "그레이시티 밖에서 소환수를 키우던 가문 출신이라는 이야기가 있어.", "칼피랑 지내면서 생계 때문에 의뢰를 받았다는 소문도 있더라."]], "하르켄": [["전자기기|기계|컴퓨터|헤드셋|신제품", "새 전자기기 나오면 관심 엄청 보이더라.", "본인 장비는 허락 없이 만지면 안 될 듯ㅋㅋ"], ["악플|츤데레|몰래|후원", "마음에 드는 사람은 뒤에서 챙겨주는 타입 같음.", "악플이 갑자기 사라졌다는 얘기도 있던데 우연인가?"], ["정보상|뒷골목|vip|교화|과거", "예전에 뒷골목 정보상이었다는 이야기가 있어.", "교화 정책을 썩 믿는 눈치는 아니더라."]]};
+        autoExtra.push(...[["솔레이유팬", "솔레이유 얘기인데, 야식 같이 먹어 줄 사람 있으면 좋아하실 듯."], ["솔레이유팬", "솔레이유 얘기인데, 가끔 표정 보면 그냥 우리 회사 선배 같음ㅋㅋ"], ["솔레이유팬", "솔레이유 얘기인데, 정석적인 엘리트 코스를 밟은 히어로래."], ["볼코프팬", "볼코프 얘기인데, 빌런이라고 훈련을 대충 시키는 법도 없더라."], ["모르페우스팬", "모르페우스 얘기인데, 에너지드링크 광고까지 찍으셨잖아ㅋㅋ"], ["모르페우스팬", "모르페우스 얘기인데, 화학 강의할 때 유독 신나 보이시더라."], ["릴리트팬", "릴리트 얘기인데, 전직 아이돌이라 팬서비스가 그냥 본업 수준임."], ["릴리트팬", "릴리트 얘기인데, 빌런의 악행: 팬한테 아이스크림 사달라고 하기ㅋㅋ"], ["릴리트팬", "릴리트 얘기인데, 언니 같은 사람한테 유독 잘 따르는 것 같더라."], ["아우룸팬", "아우룸 얘기인데, 히어로 활동 자체가 취미라더라."], ["이든팬", "이든 얘기인데, 각성 전에는 인디밴드 보컬이었다더라!"], ["이든팬", "이든 얘기인데, 강아지 닮았다고 하면 부끄러워하는 게 진짜 귀여움."], ["이든팬", "이든 얘기인데, 팬서비스가 자연스러운 이유가 있었어."], ["타이민팬", "타이민 얘기인데, 전직 펜싱 유망주였대."], ["타이민팬", "타이민 얘기인데, 귀여운 동물 보면 표정 풀리는 거 너무 좋음."], ["카게팬", "카게 얘기인데, 가사에 엄청 능숙하대."], ["자히르팬", "자히르 얘기인데, 밤마다 칼피랑 놀아준대."], ["자히르팬", "자히르 얘기인데, 방송 문화에는 아직 익숙하지 않은 것 같더라."], ["하르켄팬", "하르켄 얘기인데, 새 전자기기 나오면 관심 엄청 보이더라."]]);
+        function answer(v) {v = v.toLowerCase(); let found = people.find(p => v.includes(p[0].toLowerCase())) || people.find(p => has(v, p[1])); if (found) {subject = found; subjectAt = Date.now()} let p = found || ((Date.now() - subjectAt < 90000) ? subject : null); let explicit = !!found; let out = []; const say = (n, t) => out.push([n, t]); let egg = eggs.find(e => has(v, e[0])); if (egg) {say(egg[1], egg[2]); say('LUMINA_MOD', egg[3]); say('새벽별', '방금 공지 뜬 거 봤어?'); return out} if (p) {let c = data.find(x => x[0] === p[0]), f = p[2], n = p[0]; let specific = p[3].find(x => has(v, x[0])); let detail = (lore[n] || []).find(x => has(v, x[0])); if (has(v, '몇 살|몇살|나이|연령')) say(f, n + ' ' + c[2] + '살이야!'); else if (has(v, '성별|남자야|여자야')) say(f, c[3] + '이야.'); else if (has(v, '능력|이능|스킬')) say(f, c[5] + ' 능력이야.'); else if (has(v, '랭킹|순위|등수|몇 위|몇위')) say(f, typeof c[7] !== 'number' ? '교직원이라 랭킹 대상이 아니야.' : c[7] <= 10 ? '공개 프로필 기준 ' + c[7] + '위야.' : 'TOP 10 밖이라 순위 비공개야.'); else if (has(v, '진영|히어로야|빌런이야')) say(f, c[4] === 'HERO' ? '히어로 진영이야.' : '빌런 진영이야.'); else if (has(v, '결혼|사귀|남친|여친|내꺼|내 거')) {say(f, pick(['대기번호 뽑고 오세요ㅋㅋ', '저도 줄 서 있는데요?', '경쟁자 또 늘었네ㅋㅋ'])); say('지나가던시민', '팬덤 단체로 줄 서는 중ㅋㅋ')} else if (has(v, '싫어|못생|별로|노잼')) say(f, pick(['취향은 다를 수 있지. 비방은 하지 말자.', '팬들 있는 곳이니까 말은 좀 조심해 줘.', '그럴 수도 있지. 난 좋아함.'])); else if (detail) {say(f, pick(detail.slice(1))); if (Math.random() < .4) say(pick(voices), pick(["나도 그 얘기 들어봤어.", "처음 듣는 이야기네.", "본인이 직접 이야기해 주면 좋겠다."]));} else if (specific) say(f, specific[1]); else if (has(v, '방송|언제 나와|출연')) say(f, typeof c[7] === 'number' ? '개인 방송은 /라이브로 시작하고 /종료로 끝내. NIGHT 전환 시 자동 종료되고 야간 공공장소는 CCTV·드론으로 중계돼.' : n + ' 공식 토크 방송은 ' + (n === '솔레이유' ? '월·목' : n === '모르페우스' ? '화·토' : '수·금·일') + ' 밤 8시부터야.'); else if (has(v, '후원')) say(f, n + ' 프로필에서 후원 버튼 누르면 돼!'); else if (has(v, '누구|소개|어떤 사람')) say(f, n + '은 ' + (typeof c[7] === 'number' ? '연습생' : '루미나 교직원') + '이고 ' + c[5] + ' 능력을 써.'); else if (has(v, '좋아|사랑|최애|잘생|예쁘|귀여|멋있|어리')) say(f, pick(['나도 ' + n + ' 좋아해ㅋㅋ', '우리 팬덤에 어서 와!', '그치? ' + n + ' 매력 있지.'])); if (out.length) return out} let w = world.find(x => has(v, x[0])); if (has(v, '방송 시간|몇 시|몇시|언제 시작|언제 끝|방송 언제|몇시까지')) say('루미나고인물', '공식 토크 방송은 밤 8시부터 다음날 새벽 2시까지야.'); else if (has(v, '오늘 누구|오늘 방송|진행자|무슨 요일|편성')) say('루미나고인물', '오늘 편성은 ' + host.name + '의 ' + host.title + '!'); else if (w) say('루미나고인물', w[1]); else if (has(v, '안녕|처음 왔|뉴비|반가워')) say(pick(voices), pick(['어서 와요!', '뉴비 환영ㅋㅋ', '반가워요! 같이 봐요.'])); else if (has(v, '고마워|감사|ㄱㅅ')) say(pick(voices), '별말씀을ㅋㅋ'); else if (has(v, 'ㅋㅋ|ㅎㅎ|웃겨')) say(pick(voices), 'ㅋㅋㅋㅋㅋ'); else if (has(v, '잘 자|잘자|굿나잇|나갈게')) say(pick(voices), '잘 자요! 다음 방송에서 봐요.'); else if (has(v, '관리자|운영자|신고')) say('LUMINA_MOD', '채팅 이용 규칙을 준수해 주십시오.'); else if (explicit) say(p[2], nSafe(p[0]) + ' 팬 여기 있어요. 어떤 게 궁금해요?'); return out}
+        function nSafe(n) {return n}
+        function respond(v) {let replies = answer(v), stamp = last; replies.forEach((r, i) => setTimeout(() => {if (last === stamp) chat(r[0], r[1])}, 850 + i * 1450));}
+        clock(); setInterval(clock, 1000); setInterval(() => chat(), 3500); document.getElementById('chatForm').addEventListener('submit', e => {e.preventDefault(); let input = document.getElementById('chatInput'), v = input.value.trim(); if (!v) return; chat('익명', v); input.value = ''; respond(v)});
+        document.getElementById("thanks").addEventListener("close", () => { document.getElementById("review").hidden = true; const portrait = document.getElementById("thanksPortrait"); portrait.hidden = true; portrait.removeAttribute("src"); }); const bgm = document.getElementById('bgm'); const musicButton = document.getElementById('music'); const musicLabel = document.getElementById('musiclabel'); const volume = document.getElementById('volume'); bgm.volume = Number(volume.value)/100; async function startMusic() { if (!bgm.paused) return; try { await bgm.play(); } catch { musicLabel.textContent = '재생 불가'; } } musicButton.onclick = () => { if (bgm.paused) startMusic(); else bgm.pause(); }; bgm.addEventListener('play', () => { musicLabel.textContent = 'BGM ON'; musicButton.setAttribute('aria-label','BGM 일시정지'); }); bgm.addEventListener('pause', () => { musicLabel.textContent = 'BGM OFF'; musicButton.setAttribute('aria-label','BGM 재생'); }); bgm.addEventListener('error', () => { musicLabel.textContent = '재생 불가'; }); volume.oninput = () => { bgm.volume = Number(volume.value)/100; };
+        const baseRanks = data.slice(3).map(c => c[7]);
+        const rankPool = Array.from({length: 48}, (_, i) => {let r = i + 1, j = baseRanks.indexOf(r); return {id: j >= 0 ? 'c' + j : 'r' + r, base: r, person: j >= 0 ? data[j + 3] : null, faction: j >= 0 ? data[j + 3][4] : (r % 2 ? 'HERO' : 'VILLAIN')}});
+        function rankingDay(now = Date.now()) {return Math.floor((now + 9 * 3600000 - 9 * 3600000) / 86400000)}
+        // Deterministic daily podium: replay from a fixed epoch, excluding yesterday's winners.
+        const podiumEpoch = Math.floor(Date.UTC(2020, 0, 1) / 86400000);
+        const podiumCache = new Map();
+        function podiumForDay(day) {
+            const candidates = rankPool.filter(p => p.person);
+            if (day < podiumEpoch) throw new RangeError('Ranking date predates epoch');
+            let previous = [];
+            for (let d = podiumEpoch; d <= day; d++) {
+                if (podiumCache.has(d)) { previous = podiumCache.get(d); continue; }
+                let seed = (d ^ 0x61c88647) >>> 0;
+                function rand() { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+                const eligible = candidates.filter(p => !previous.includes(p.id));
+                for (let i = eligible.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [eligible[i], eligible[j]] = [eligible[j], eligible[i]]; }
+                previous = eligible.slice(0, 3).map(p => p.id);
+                podiumCache.set(d, previous);
+            }
+            return previous;
+        }
+        function dailyRanking(day) {let seed = (day ^ 0x61c88647) >>> 0; function rand() {seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296} let ranked = rankPool.map(p => ({...p, score: p.base + (rand() - .5) * 6})).sort((a, b) => a.score - b.score || a.base - b.base); const ids = podiumForDay(day); let top = ids.map(id => ranked.find(p => p.id === id)); return [...top, ...ranked.filter(p => !ids.includes(p.id))]}
+        let lastRankingDay = null;
+        function updateRanking() {let day = rankingDay(); if (day === lastRankingDay) return; lastRankingDay = day; let current = dailyRanking(day), prev = dailyRanking(day - 1); current.forEach((p, i) => {if (p.person) p.person[7] = i + 1}); document.getElementById('rankList').innerHTML = current.slice(3, 10).map((p, j) => {let i = j + 3; let delta = prev.findIndex(q => q.id === p.id) - i; let faction = p.faction; return `<div class="rank-row ${i < 3 ? 'top' : ''}"><span class="rank-no">${String(i + 1).padStart(2, '0')}</span><span class="rank-name">${p.person ? p.person[0] : '연습생 ' + String(p.base).padStart(2, '0')}<small>${p.person ? p.person[1] : 'ROOKIE ' + String(p.base).padStart(2, '0')}</small></span><span class="rank-faction" style="color:${faction === 'HERO' ? '#0084e9' : '#b32a82'}">${faction}</span><span class="rank-change ${delta > 0 ? 'up' : delta < 0 ? 'down' : ''}">${delta > 0 ? '▲ ' + delta : delta < 0 ? '▼ ' + (-delta) : '—'}</span></div>`}).join(''); document.getElementById('rankDate').textContent = '갱신: ' + new Date(day * 86400000 + 9 * 3600000).toISOString().slice(0, 10) + ' 09:00 KST'; renderLeaderboard(current, prev, day); render()}
+
+        // Set these paths to the final character artwork files when available.
+        const rankPortraits = {EDEN: 'images/eden.webp', AURUM: 'images/aurum.webp', KAGE: 'images/kage.webp', ZAHIR: 'images/zahir.webp', HARKEN: 'images/harken.webp', TAIMIN: 'images/taimin.webp', LILITH: 'images/lilith.webp'};
+        function renderLeaderboard(current, prev, day) {const top = current.slice(0, 3); const cards = [1, 0, 2].map(i => {let entry = top[i], p = entry.person; return `<div class="podium-card"><b>${String(i + 1).padStart(2, '0')}</b><div class="rank-portrait"><span>${p[1]}</span><img src="${rankPortraits[p[1]]}" alt="${p[0]}" onerror="this.hidden=true"></div><strong>${p[0]}</strong><small style="color:${entry.faction === 'HERO' ? '#0084e9' : '#b32a82'}">${entry.faction}</small></div>`}).join(''); document.getElementById('podium').innerHTML = cards; document.getElementById('viewership').innerHTML = dailyViewership(day).map((p, i) => `<div class="viewership-row"><b>${String(i + 1).padStart(2, '0')}</b><span>${p.person[0]} <small style="color:${p.faction === 'HERO' ? '#0084e9' : '#b32a82'}">${p.faction}</small></span><strong>${p.rating.toFixed(1)}%</strong></div>`).join('');}
+        function dailyViewership(day) {return rankPool.filter(p => p.person).map(p => {let n = Math.imul(day ^ Math.imul(p.base, 7919), 2654435761) >>> 0; n ^= n >>> 16; return {...p, rating: 8 + (n >>> 0) % 350 / 10}}).sort((a, b) => b.rating - a.rating || a.base - b.base).slice(0, 3)}
+
+
+        updateRanking(); setInterval(updateRanking, 1000);
+    </script>
+<script>
+(()=>{const c=document.querySelector('.home-carousel'), t=c.querySelector('.home-track'), dots=[...c.querySelectorAll('.banner-dots button')];let i=0, paused=matchMedia('(prefers-reduced-motion: reduce)').matches, hover=false;const move=n=>{i=(n+3)%3;t.scrollTo({left:t.children[i].offsetLeft-t.children[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};const sync=()=>{if(!t.clientWidth)return;i=Math.max(0,Math.min(2,Math.round(t.scrollLeft/t.clientWidth)));dots.forEach((d,n)=>d.setAttribute('aria-current',String(n===i)));};t.addEventListener('scroll',sync,{passive:true});dots.forEach((d,n)=>d.onclick=()=>move(n));c.querySelector('.prev').onclick=()=>move(i-1);c.querySelector('.next').onclick=()=>move(i+1);c.addEventListener('mouseenter',()=>hover=true);c.addEventListener('mouseleave',()=>hover=false);t.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(i+(e.key==='ArrowRight'?1:-1));}});let drag=null, suppress=false;
+t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,left:t.scrollLeft,index:i,active:false};suppress=false;});
+window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x;if(!drag.active&&Math.abs(dx)>7){drag.active=true;t.classList.add('dragging');t.setPointerCapture(e.pointerId);}if(drag.active){e.preventDefault();t.scrollLeft=drag.left-dx;}});
+const finish=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(!d.active)return;suppress=true;t.classList.remove('dragging');if(t.hasPointerCapture(e.pointerId))t.releasePointerCapture(e.pointerId);const dx=e.clientX-d.x;move(d.index+(Math.abs(dx)>Math.min(70,t.clientWidth*.15)?(dx<0?1:-1):0));setTimeout(()=>suppress=false,0);};
+window.addEventListener('pointerup',finish);window.addEventListener('pointercancel',finish);t.addEventListener('click',e=>{if(suppress){e.preventDefault();e.stopImmediatePropagation();}},true);t.addEventListener('dragstart',e=>e.preventDefault());
+setInterval(()=>{if(!drag&&!paused&&!hover&&!c.contains(document.activeElement)&&t.clientWidth&&!document.hidden)move(i+1)},6000);})();
+</script>
+<script>
+(()=>{
+const chatBox=document.getElementById('chat');
+const active=()=>{const v=document.querySelector('#screen .broadcast-video video');return !document.getElementById('live').hidden&&!document.hidden&&v&&!v.hidden&&v.readyState>=2? v.parentElement.querySelector('.lfx'):null;};
+new MutationObserver(records=>{const fx=active();if(!fx)return;const box=fx.querySelector('.lfx-chat');for(const r of records)for(const p of r.addedNodes){if(p.nodeName!=='P')continue;const msg=document.createElement('div');msg.className='lfx-msg';for(const child of p.childNodes)msg.append(child.cloneNode(true));box.append(msg);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>msg.remove(),9000);}}).observe(chatBox,{childList:true});
+const donate=document.getElementById('liveDonate');
+function donation(fx,message){fx.querySelectorAll('.lfx-donation').forEach(d=>d.remove());const d=document.createElement('div');d.className='lfx-donation';d.textContent=message;fx.append(d);setTimeout(()=>d.remove(),5000);}
+donate.addEventListener('click',()=>{const fx=active();if(!fx||!night)return;donation(fx,'✦ 익명님 100 P 후원!');chat('LUMINA_MOD','익명님이 '+host.name+'님에게 100 P를 후원했습니다!');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){for(let i=0;i<7;i++)setTimeout(()=>{if(active()!==fx)return;const h=document.createElement('span');h.className='lfx-heart';h.textContent='♥';h.style.right=(5+Math.random()*15)+'%';fx.append(h);setTimeout(()=>h.remove(),3500);},i*130);}});
+let viewers=1284, ticks=0;
+setInterval(()=>{const fx=active();donate.disabled=!fx||!night;donate.title=donate.disabled?"방송 영상 재생 중에 후원할 수 있습니다":"가상 후원 100 P";if(!fx)return;const now=new Date();const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(now).split(':').map(Number);const elapsed=((parts[0]+4)%24)*3600+parts[1]*60+parts[2];const time=[Math.floor(elapsed/3600),Math.floor(elapsed/60)%60,elapsed%60].map(x=>String(x).padStart(2,'0')).join(':');if(++ticks%5===0)viewers=Math.max(100,viewers+Math.floor(Math.random()*31)-15);fx.querySelector('.lfx-meta').textContent='◉ '+viewers.toLocaleString()+' · '+time;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&Math.random()<.55){const h=document.createElement('span');h.className='lfx-heart';h.textContent='♥';h.style.right=(5+Math.random()*9)+'%';fx.append(h);setTimeout(()=>h.remove(),3500);}
+
+},1000);
+})();
+</script>
+</body>
+
+</html>
