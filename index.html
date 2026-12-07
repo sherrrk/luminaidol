@@ -2076,7 +2076,27 @@
 @keyframes lfxblink{50%{opacity:.25}}@keyframes lfxmsg{0%{opacity:0;transform:translateY(8px)}10%,80%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-8px)}}@keyframes lfxfloat{0%{opacity:0;transform:translateY(0) scale(.7)}20%{opacity:.85}100%{opacity:0;transform:translateY(-120px) scale(1.2)}}
 @media(max-width:600px){.lfx-brand,.lfx-rec,.lfx-meta{padding:3px 5px}.lfx-chat{width:53%;gap:2px}.lfx-msg{padding:2px 4px}.lfx-meta{top:18%}.lfx-donation{padding:3px 5px}}
 </style>
-<style>.chat-form .live-donate{white-space:nowrap;background:#fff0fa;color:#b52582;border-color:#ff5adc;padding:10px 14px}.chat-form .live-donate:disabled{opacity:.45;cursor:default}@media(max-width:600px){.chat-form{gap:5px}.chat-form .cta{padding:8px 10px;font-size:12px}.chat-form input{font-size:12px;padding:8px}}</style></head>
+<style>.chat-form .live-donate{white-space:nowrap;background:#fff0fa;color:#b52582;border-color:#ff5adc;padding:10px 14px}.chat-form .live-donate:disabled{opacity:.45;cursor:default}@media(max-width:600px){.chat-form{gap:5px}.chat-form .cta{padding:8px 10px;font-size:12px}.chat-form input{font-size:12px;padding:8px}}</style><style>
+/* Aligned star cards: preserve all text, reserve equal space per grid. */
+#stars .cards {grid-auto-rows:1fr; align-items:stretch;}
+#stars .card {display:flex;flex-direction:column;}
+#stars .card .portrait {flex:none;}
+#stars .card .body {display:flex;flex-direction:column;flex:1;}
+#stars .card .body > div:last-of-type {margin-top:auto;}
+#stars .card .ability {min-height:3em;}
+@media(max-width:650px){
+ #live #chatInput {font-size:16px;}
+ body.live-typing {overflow:hidden;}
+ body.live-typing > header, body.live-typing > .audio {visibility:hidden;}
+ body.live-typing #live > .panel {position:fixed;z-index:20;top:var(--live-top,0px);left:0;width:100%;height:var(--live-height,100dvh);display:flex;flex-direction:column;border-radius:0;overflow:hidden;background:white;}
+ body.live-typing #live .broadcast-notice, body.live-typing #live .schedule, body.live-typing #live .chat-guide-wrap, body.live-typing #live .chat-note, body.live-typing #live .panel > .bar {display:none;}
+ body.live-typing #screen {flex:0 0 auto;aspect-ratio:auto; height:min(54vw,calc(var(--live-height,100dvh)*.58));padding:0;gap:0;min-height:0;}
+ body.live-typing #screen .broadcast-video {height:100%;width:auto;max-width:100%;aspect-ratio:16/9;margin:auto;}
+ body.live-typing #screen:has(.broadcast-video) > p {display:none;}
+ body.live-typing #chat {flex:1 1 0;min-height:0;height:auto;padding:5px 10px;}
+ body.live-typing #chatForm {flex:none;padding:6px; background:white;}
+}
+</style></head>
 
 <body>
     <header><a class="logo" href="#home" aria-label="루미나 홈으로 이동" onclick="event.preventDefault();go('home')"><svg
@@ -2427,7 +2447,7 @@
         </section>
     </main>
     <footer class="site-footer">© 2056 LUMINA · ECLIPSE STAGE / FICTIONAL FAN SITE</footer>
-    <div class="audio"><button id="music" aria-label="BGM 재생">♫</button><span id="musiclabel">BGM OFF</span><span style="font-size:12px;font-weight:600">Ether Drive</span><input id="volume" type="range" min="0" max="100" value="65" aria-label="볼륨"><audio id="bgm" src="./music/Ether%20Drive.mp3" loop preload="none"></audio></div>
+    <div class="audio"><button id="music" aria-label="BGM 재생">♫</button><span id="musiclabel">BGM OFF</span><span style="font-size:12px;font-weight:600">Ether Drive</span><input id="volume" type="range" min="0" max="100" value="100" aria-label="볼륨"><audio id="bgm" src="./music/Ether%20Drive.mp3" loop autoplay preload="auto"></audio></div>
     <dialog id="chatGuide" aria-labelledby="chatGuideTitle">
         <div class="bar"><span id="chatGuideTitle">LIVE CHAT GUIDE</span><button type="button" aria-label="닫기"
                 onclick="this.closest('dialog').close()">×</button></div>
@@ -2519,7 +2539,7 @@
         function nSafe(n) {return n}
         function respond(v) {let replies = answer(v), stamp = last; replies.forEach((r, i) => setTimeout(() => {if (last === stamp) chat(r[0], r[1])}, 850 + i * 1450));}
         clock(); setInterval(clock, 1000); setInterval(() => chat(), 3500); document.getElementById('chatForm').addEventListener('submit', e => {e.preventDefault(); let input = document.getElementById('chatInput'), v = input.value.trim(); if (!v) return; chat('익명', v); input.value = ''; respond(v)});
-        document.getElementById("thanks").addEventListener("close", () => { document.getElementById("review").hidden = true; const portrait = document.getElementById("thanksPortrait"); portrait.hidden = true; portrait.removeAttribute("src"); }); const bgm = document.getElementById('bgm'); const musicButton = document.getElementById('music'); const musicLabel = document.getElementById('musiclabel'); const volume = document.getElementById('volume'); bgm.volume = Number(volume.value)/100; async function startMusic() { if (!bgm.paused) return; try { await bgm.play(); } catch { musicLabel.textContent = '재생 불가'; } } musicButton.onclick = () => { if (bgm.paused) startMusic(); else bgm.pause(); }; bgm.addEventListener('play', () => { musicLabel.textContent = 'BGM ON'; musicButton.setAttribute('aria-label','BGM 일시정지'); }); bgm.addEventListener('pause', () => { musicLabel.textContent = 'BGM OFF'; musicButton.setAttribute('aria-label','BGM 재생'); }); bgm.addEventListener('error', () => { musicLabel.textContent = '재생 불가'; }); volume.oninput = () => { bgm.volume = Number(volume.value)/100; };
+        document.getElementById("thanks").addEventListener("close", () => { document.getElementById("review").hidden = true; const portrait = document.getElementById("thanksPortrait"); portrait.hidden = true; portrait.removeAttribute("src"); }); const bgm = document.getElementById('bgm'); const musicButton = document.getElementById('music'); const musicLabel = document.getElementById('musiclabel'); const volume = document.getElementById('volume'); bgm.volume = Number(volume.value)/100; async function startMusic() { if (!bgm.paused) return; try { await bgm.play(); } catch { musicLabel.textContent = 'BGM OFF'; } } musicButton.onclick = () => { if (bgm.paused) startMusic(); else bgm.pause(); }; bgm.addEventListener('play', () => { musicLabel.textContent = 'BGM ON'; musicButton.setAttribute('aria-label','BGM 일시정지'); }); bgm.addEventListener('pause', () => { musicLabel.textContent = 'BGM OFF'; musicButton.setAttribute('aria-label','BGM 재생'); }); bgm.addEventListener('error', () => { musicLabel.textContent = '재생 불가'; }); volume.oninput = () => { bgm.volume = Number(volume.value)/100; };
         const baseRanks = data.slice(3).map(c => c[7]);
         const rankPool = Array.from({length: 48}, (_, i) => {let r = i + 1, j = baseRanks.indexOf(r); return {id: j >= 0 ? 'c' + j : 'r' + r, base: r, person: j >= 0 ? data[j + 3] : null, faction: j >= 0 ? data[j + 3][4] : (r % 2 ? 'HERO' : 'VILLAIN')}});
         function rankingDay(now = Date.now()) {return Math.floor((now + 9 * 3600000 - 9 * 3600000) / 86400000)}
@@ -2576,6 +2596,38 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&Math.random()<.55){c
 },1000);
 })();
 </script>
-</body>
+<script>
+(() => {
+ const audio = document.getElementById('bgm');
+ const music = document.getElementById('music');
+ let started = !audio.paused;
+ audio.addEventListener('play', () => { started = true; });
+ const tryEntry = () => { if (!started && document.getElementById('landing').hidden) startMusic(); };
+ tryEntry();
+ document.addEventListener('click', e => { if (!music.contains(e.target)) tryEntry(); });
+ const input = document.getElementById('chatInput'), live = document.getElementById('live');
+ const vv = window.visualViewport, mq = matchMedia('(max-width:650px)');
+ let savedY = 0, baseline = 0, active = false;
+ function update() {
+   const h = vv ? vv.height : window.innerHeight;
+   const keyboard = baseline - h > 100;
+   const wanted = mq.matches && !live.hidden && document.activeElement === input && (keyboard || !active);
+   if (wanted && !active) {savedY = window.scrollY; active = true; document.body.classList.add('live-typing');}
+   if (active && (!mq.matches || live.hidden || document.activeElement !== input)) {
+     active = false; document.body.classList.remove('live-typing'); if (!live.hidden) window.scrollTo(0,savedY); return;
+   }
+   if (active) {
+     document.body.style.setProperty('--live-height',h+'px');
+     document.body.style.setProperty('--live-top',(vv ? vv.offsetTop : 0)+'px');
+     const chat = document.getElementById('chat'); chat.scrollTop = chat.scrollHeight;
+   }
+ }
+ input.addEventListener('focus', () => { baseline = vv ? vv.height : innerHeight; update(); });
+ input.addEventListener('blur', () => requestAnimationFrame(update));
+ if (vv) {vv.addEventListener('resize', () => {if(active && baseline - vv.height < 60 && document.activeElement === input && vv.height > (Number(input.dataset.lastHeight)||Infinity)+100) input.blur(); input.dataset.lastHeight=vv.height; update();}); vv.addEventListener('scroll',update);}
+ window.addEventListener('resize',update);
+ new MutationObserver(update).observe(live,{attributes:true,attributeFilter:['hidden']});
+})();
+</script></body>
 
 </html>
