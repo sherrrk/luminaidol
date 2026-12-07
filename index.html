@@ -2386,7 +2386,7 @@
                                 히든 키워드</small></span><strong class="guide-required">확인 필수</strong><span
                             aria-hidden="true">›</span></button></div>
                 <div class="chat" id="chat" aria-live="off"></div>
-                <form id="chatForm" class="chat-form"><input id="chatInput" maxlength="150"
+                <form id="chatForm" class="chat-form"><input id="chatInput" enterkeyhint="send" maxlength="150"
                         placeholder="익명으로 메시지를 남겨보세요" aria-label="채팅 메시지" required><button class="cta">전송</button><button type="button" id="liveDonate" class="cta live-donate" disabled>♡ 후원</button>
                 </form>
                 <small class="chat-note">방송 채팅 · 메시지는 현재 브라우저에서만 표시됩니다.</small>
@@ -2607,24 +2607,53 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&Math.random()<.55){c
  document.addEventListener('click', e => { if (!music.contains(e.target)) tryEntry(); });
  const input = document.getElementById('chatInput'), live = document.getElementById('live');
  const vv = window.visualViewport, mq = matchMedia('(max-width:650px)');
- let savedY = 0, baseline = 0, active = false;
+ let savedY = 0, baseline = 0, active = false, sawKeyboard = false, sendingUntil = 0, closeTimer;
+ const form = document.getElementById('chatForm');
+ const height = () => vv ? vv.height : innerHeight;
  function update() {
-   const h = vv ? vv.height : window.innerHeight;
-   const keyboard = baseline - h > 100;
-   const wanted = mq.matches && !live.hidden && document.activeElement === input && (keyboard || !active);
-   if (wanted && !active) {savedY = window.scrollY; active = true; document.body.classList.add('live-typing');}
-   if (active && (!mq.matches || live.hidden || document.activeElement !== input)) {
-     active = false; document.body.classList.remove('live-typing'); if (!live.hidden) window.scrollTo(0,savedY); return;
+   const h = height();
+   if (!mq.matches || live.hidden) { finish(); return; }
+   if (!active && document.activeElement === input) {
+     savedY = window.scrollY; active = true; sawKeyboard = false;
+     document.body.classList.add('live-typing');
    }
-   if (active) {
-     document.body.style.setProperty('--live-height',h+'px');
-     document.body.style.setProperty('--live-top',(vv ? vv.offsetTop : 0)+'px');
-     const chat = document.getElementById('chat'); chat.scrollTop = chat.scrollHeight;
+   if (!active) return;
+   if (baseline - h > 100) sawKeyboard = true;
+   document.body.style.setProperty('--live-height',h+'px');
+   document.body.style.setProperty('--live-top',(vv ? vv.offsetTop : 0)+'px');
+   clearTimeout(closeTimer);
+   if (Date.now() < sendingUntil) {
+     closeTimer = setTimeout(update, sendingUntil-Date.now()+30); return;
+   }
+   if (document.activeElement !== input || (sawKeyboard && baseline-h < 60)) {
+     closeTimer = setTimeout(() => {
+       if (Date.now() < sendingUntil) return;
+       if (document.activeElement !== input || (sawKeyboard && baseline-height()<60)) finish();
+     }, 250);
    }
  }
- input.addEventListener('focus', () => { baseline = vv ? vv.height : innerHeight; update(); });
+ function finish() {
+   if (!active) return;
+   clearTimeout(closeTimer); active = false; sawKeyboard = false;
+   if (document.activeElement === input) input.blur();
+   document.body.classList.remove('live-typing');
+   if (!live.hidden) window.scrollTo(0,savedY);
+ }
+ function keepFocus() {
+   if (!mq.matches || live.hidden) return;
+   sendingUntil = Date.now()+900;
+   input.focus({preventScroll:true}); update();
+ }
+ input.addEventListener('focus', () => { if (!active) baseline = height(); update(); });
  input.addEventListener('blur', () => requestAnimationFrame(update));
- if (vv) {vv.addEventListener('resize', () => {if(active && baseline - vv.height < 60 && document.activeElement === input && vv.height > (Number(input.dataset.lastHeight)||Infinity)+100) input.blur(); input.dataset.lastHeight=vv.height; update();}); vv.addEventListener('scroll',update);}
+ input.addEventListener('keydown', e => {
+   if (!mq.matches || e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
+   e.preventDefault(); keepFocus(); form.requestSubmit();
+ });
+ const send = form.querySelector('button:not([type]),button[type="submit"]');
+ send.addEventListener('pointerdown', e => { if (mq.matches && active) e.preventDefault(); });
+ form.addEventListener('submit', keepFocus, true);
+ if (vv) { vv.addEventListener('resize',update); vv.addEventListener('scroll',update); }
  window.addEventListener('resize',update);
  new MutationObserver(update).observe(live,{attributes:true,attributeFilter:['hidden']});
 })();
